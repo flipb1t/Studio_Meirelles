@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Studio Meirelles — social media & design</title>
-<meta name="description" content="Social media, design, identidade visual e tráfego pago para médicas e profissionais da saúde. Estratégia, criação e execução com a sua essência. Rio de Janeiro · Brasil e EUA.">
+<title data-i18n="meta.title">Studio Meirelles — social media & design</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="Social media, design, identidade visual e tráfego pago para médicas e profissionais da saúde. Estratégia, criação e execução com a sua essência. Rio de Janeiro · Brasil e EUA.">
 <meta name="theme-color" content="#0E0C13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23FF4FA3%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22%230E0C13%22%3Esm%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="Studio Meirelles — social media & design">
-<meta property="og:description" content="Você não estudou anos pra ser sua social media. Estratégia, criação e execução com a sua essência.">
+<meta property="og:title" data-i18n-attr="content:meta.ogTitle" content="Studio Meirelles — social media & design">
+<meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Você não estudou anos pra ser sua social media. Estratégia, criação e execução com a sua essência.">
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/dani-retrato.webp" as="image">
@@ -16,29 +16,29 @@
 <script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
-<a class="skip" href="#manifesto">Pular a animação</a>
+<a class="skip" href="#manifesto" data-i18n="skip">Pular a animação</a>
 
 <div id="preloader" aria-hidden="true"><div class="pl-inner"><div class="pl-name display">studio <span>meirelles</span></div><div class="pl-bar"><i id="pl-bar"></i></div><div class="pl-pct" id="pl-pct">0%</div></div></div>
 
 <header id="header"><div class="bar">
-  <a href="#top" class="logo">studio <b>meirelles</b><small>social media &amp; design</small></a>
-  <nav aria-label="Principal">
-    <a href="#processo">Como funciona</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#resultados">Resultados</a>
-    <a href="#sobre">Sobre a Dani</a>
+  <a href="#top" class="logo">studio <b>meirelles</b><small data-i18n="logo.tagline">social media &amp; design</small></a>
+  <nav aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+    <a href="#processo" data-i18n="nav.process">Como funciona</a>
+    <a href="#servicos" data-i18n="nav.services">Serviços</a>
+    <a href="#resultados" data-i18n="nav.results">Resultados</a>
+    <a href="#sobre" data-i18n="nav.about">Sobre a Dani</a>
   </nav>
-  <a class="btn btn-accent" data-wa>Fale comigo</a>
+  <a class="btn btn-accent" data-wa data-i18n="cta.talk">Fale comigo</a>
 </div></header>
 
 <main id="top">
   <!-- 1. HISTÓRIA: canvas fixo + capítulos (gerados a partir do CONFIG em js/config.js) -->
-  <section id="sequence" aria-label="Como o seu feed ganha vida">
+  <section id="sequence" data-i18n-attr="aria-label:sequence.aria" aria-label="Como o seu feed ganha vida">
     <div class="stage" id="stage">
       <canvas id="seq-canvas" aria-hidden="true"></canvas>
       <div id="chapters"></div>
       <div class="seq-dots" id="seq-dots"></div>
-      <div class="scroll-hint" id="scroll-hint"><span>Role</span><i></i></div>
+      <div class="scroll-hint" id="scroll-hint"><span data-i18n="hint.scroll">Role</span><i></i></div>
       <div class="seq-progress" id="seq-progress"></div>
     </div>
   </section>
@@ -46,13 +46,13 @@
   <!-- 2. MANIFESTO (a dor) -->
   <section class="block" id="manifesto"><div class="wrap">
     <span class="big-num" aria-hidden="true">!</span>
-    <div class="kicker" data-reveal>A verdade que ninguém gosta de ouvir</div>
-    <p class="fill" id="man-fill" style="margin-top:30px">O paciente pesquisa a sua especialidade agora. Se não te encontra, marca com outra pessoa. Não porque ela é melhor que você. Porque ela *aparece,* e *você* *não.*</p>
-    <p class="sign" data-reveal>Enquanto você se dedica aos seus pacientes, eu cuido da sua presença no digital.</p>
+    <div class="kicker" data-reveal data-i18n="manifesto.kicker">A verdade que ninguém gosta de ouvir</div>
+    <p class="fill" id="man-fill" data-i18n="manifesto.fill" style="margin-top:30px">O paciente pesquisa a sua especialidade agora. Se não te encontra, marca com outra pessoa. Não porque ela é melhor que você. Porque ela *aparece,* e *você* *não.*</p>
+    <p class="sign" data-reveal data-i18n="manifesto.sign">Enquanto você se dedica aos seus pacientes, eu cuido da sua presença no digital.</p>
   </div>
-    <div class="note" aria-hidden="true">sua secretária não é sua social media
+    <div class="note" aria-hidden="true"><span data-i18n="manifesto.note">sua secretária não é sua social media</span>
       <svg viewBox="0 0 64 48"><path d="M4 8c14 2 30 10 38 26M42 34l-2-12M42 34l-12-3"/></svg></div>
-    <img class="sticker" data-speed="-.12" src="assets/img/dani-verdades-sticker.webp" alt="Dani Meirelles de boné preto escrito social media maker" loading="lazy">
+    <img class="sticker" data-speed="-.12" src="assets/img/dani-verdades-sticker.webp" data-i18n-attr="alt:manifesto.stickerAlt" alt="Dani Meirelles de boné preto escrito social media maker" loading="lazy">
   </section>
 
   <!-- 3. FITAS -->
@@ -63,29 +63,29 @@
 
   <!-- 4. RESULTADOS -->
   <section class="block" id="resultados">
-    <div class="word" id="res-word" aria-hidden="true">Resultados</div>
+    <div class="word" id="res-word" aria-hidden="true" data-i18n="results.word">Resultados</div>
     <div class="wrap">
       <div class="res-grid">
-        <div class="res pink" data-reveal><b data-to="225039">0</b><span class="lbl">visualizações</span><span class="sub">em um post de cliente da área da saúde, com +895 seguidores novos</span></div>
-        <div class="res" data-reveal style="--d:90ms"><b data-to="215875">0</b><span class="lbl">visualizações</span><span class="sub">orgânico: mesmo tema, formato reciclado e copy nova</span></div>
-        <div class="res" data-reveal style="--d:180ms"><b data-to="64806">0</b><span class="lbl">visualizações</span><span class="sub">100% orgânico, +134 seguidores</span></div>
-        <div class="res" data-reveal style="--d:270ms"><b data-to="63476">0</b><span class="lbl">visualizações</span><span class="sub">+127 seguidores e 496 salvamentos</span></div>
+        <div class="res pink" data-reveal><b data-to="225039">0</b><span class="lbl" data-i18n="results.views">visualizações</span><span class="sub" data-i18n="results.card1.sub">em um post de cliente da área da saúde, com +895 seguidores novos</span></div>
+        <div class="res" data-reveal style="--d:90ms"><b data-to="215875">0</b><span class="lbl" data-i18n="results.views">visualizações</span><span class="sub" data-i18n="results.card2.sub">orgânico: mesmo tema, formato reciclado e copy nova</span></div>
+        <div class="res" data-reveal style="--d:180ms"><b data-to="64806">0</b><span class="lbl" data-i18n="results.views">visualizações</span><span class="sub" data-i18n="results.card3.sub">100% orgânico, +134 seguidores</span></div>
+        <div class="res" data-reveal style="--d:270ms"><b data-to="63476">0</b><span class="lbl" data-i18n="results.views">visualizações</span><span class="sub" data-i18n="results.card4.sub">+127 seguidores e 496 salvamentos</span></div>
       </div>
       <div class="res-row">
         <div data-reveal>
-          <div class="kicker">O que importa de verdade</div>
-          <h3 class="display" style="margin-top:14px">Viral pro público errado <span class="hl">não enche agenda.</span></h3>
-          <p>Estratégia antes de viral. O objetivo é o paciente certo parar, se identificar e pensar: é com essa profissional que eu quero me consultar.</p>
-          <a class="btn btn-accent" data-wa>Quero esses resultados</a>
+          <div class="kicker" data-i18n="results.kicker">O que importa de verdade</div>
+          <h3 class="display" style="margin-top:14px" data-i18n-html="results.title">Viral pro público errado <span class="hl">não enche agenda.</span></h3>
+          <p data-i18n="results.text">Estratégia antes de viral. O objetivo é o paciente certo parar, se identificar e pensar: é com essa profissional que eu quero me consultar.</p>
+          <a class="btn btn-accent" data-wa data-i18n="cta.results">Quero esses resultados</a>
         </div>
-        <div class="chat" data-reveal="scale" style="--d:120ms" role="img" aria-label="Mensagens de uma cliente: Gente, tá cheio de pedido de consulta. Não tô conseguindo responder.">
-          <div class="top"><i></i><div>Cliente · saúde<small>depois do post de 225 mil views</small></div></div>
-          <div class="msg">Gente tá cheio de pedido de consulta<small>agora</small></div>
-          <div class="msg">Não tô conseguindo responder 😅<small>agora</small></div>
-          <div class="src">Reprodução das mensagens dos prints do destaque “Resultados”.</div>
+        <div class="chat" data-reveal="scale" style="--d:120ms" role="img" data-i18n-attr="aria-label:results.chat.aria" aria-label="Mensagens de uma cliente: Gente, tá cheio de pedido de consulta. Não tô conseguindo responder.">
+          <div class="top"><i></i><div data-i18n-html="results.chat.top">Cliente · saúde<small>depois do post de 225 mil views</small></div></div>
+          <div class="msg" data-i18n-html="results.chat.msg1">Gente tá cheio de pedido de consulta<small>agora</small></div>
+          <div class="msg" data-i18n-html="results.chat.msg2">Não tô conseguindo responder 😅<small>agora</small></div>
+          <div class="src" data-i18n="results.chat.src">Reprodução das mensagens dos prints do destaque “Resultados”.</div>
         </div>
       </div>
-      <p class="fineprint">Números de posts de clientes do studio, tirados dos insights publicados no destaque “Resultados” do Instagram.</p>
+      <p class="fineprint" data-i18n="results.fine">Números de posts de clientes do studio, tirados dos insights publicados no destaque “Resultados” do Instagram.</p>
     </div>
   </section>
   <div class="divider" style="--from:#0E0C13;--to:#08070B"></div>
@@ -93,9 +93,9 @@
   <!-- 5. SERVIÇOS (galeria horizontal) -->
   <section id="servicos">
     <div class="pin">
-      <div class="sec-head"><div><div class="kicker">O que o studio faz</div><h2 class="display" style="margin-top:14px">Do post à <span class="hl">marca inteira.</span></h2></div><p>Foco em médicas e profissionais da saúde, e também em marcas pessoais e profissionais no Brasil e nos EUA.</p></div>
+      <div class="sec-head"><div><div class="kicker" data-i18n="services.kicker">O que o studio faz</div><h2 class="display" style="margin-top:14px" data-i18n-html="services.title">Do post à <span class="hl">marca inteira.</span></h2></div><p data-i18n="services.sub">Foco em médicas e profissionais da saúde, e também em marcas pessoais e profissionais no Brasil e nos EUA.</p></div>
       <div class="track" id="sv-track"></div>
-      <div class="hint" aria-hidden="true"><span>Role</span><b><i id="sv-bar"></i></b></div>
+      <div class="hint" aria-hidden="true"><span data-i18n="hint.scroll">Role</span><b><i id="sv-bar"></i></b></div>
     </div>
   </section>
   <div class="divider" style="--from:#08070B;--to:#0E0C13"></div>
@@ -103,27 +103,27 @@
   <!-- 6. PROCESSO -->
   <section class="block" id="processo"><div class="wrap grid">
     <div>
-      <div class="kicker" data-reveal>Como eu trabalho</div>
-      <h2 class="display split" data-split>Processo antes de *post.*</h2>
-      <p class="lead" data-reveal><q>Conteúdo entregue na primeira semana quase sempre é falta de processo.</q> Por isso o caminho aqui tem ordem.</p>
+      <div class="kicker" data-reveal data-i18n="process.kicker">Como eu trabalho</div>
+      <h2 class="display split" data-split data-i18n="process.title">Processo antes de *post.*</h2>
+      <p class="lead" data-reveal data-i18n-html="process.lead"><q>Conteúdo entregue na primeira semana quase sempre é falta de processo.</q> Por isso o caminho aqui tem ordem.</p>
       <ul>
-        <li data-reveal><span class="n">01</span><div><h4>Alinhamento de expectativas</h4><p>Antes de tudo, a gente combina o que eu faço, o que entrego e o que não vou fazer. Nada de promessa irreal.</p></div></li>
-        <li data-reveal style="--d:90ms"><span class="n">02</span><div><h4>Imersão</h4><p>Quem você é, como atende, quem é o paciente que quer atrair, sua área, seu público e seus concorrentes.</p></div></li>
-        <li data-reveal style="--d:180ms"><span class="n">03</span><div><h4>Conteúdo com a sua essência</h4><p>Estratégia, criação e execução. Cada formato com uma função: reels atraem, carrosséis educam, stories vendem.</p></div></li>
-        <li data-reveal style="--d:270ms"><span class="n">04</span><div><h4>Parceria de perto</h4><p>Envolvimento, troca e construção conjunta, com contato direto comigo.</p></div></li>
+        <li data-reveal><span class="n">01</span><div><h4 data-i18n="process.step1.title">Alinhamento de expectativas</h4><p data-i18n="process.step1.text">Antes de tudo, a gente combina o que eu faço, o que entrego e o que não vou fazer. Nada de promessa irreal.</p></div></li>
+        <li data-reveal style="--d:90ms"><span class="n">02</span><div><h4 data-i18n="process.step2.title">Imersão</h4><p data-i18n="process.step2.text">Quem você é, como atende, quem é o paciente que quer atrair, sua área, seu público e seus concorrentes.</p></div></li>
+        <li data-reveal style="--d:180ms"><span class="n">03</span><div><h4 data-i18n="process.step3.title">Conteúdo com a sua essência</h4><p data-i18n="process.step3.text">Estratégia, criação e execução. Cada formato com uma função: reels atraem, carrosséis educam, stories vendem.</p></div></li>
+        <li data-reveal style="--d:270ms"><span class="n">04</span><div><h4 data-i18n="process.step4.title">Parceria de perto</h4><p data-i18n="process.step4.text">Envolvimento, troca e construção conjunta, com contato direto comigo.</p></div></li>
       </ul>
       <div class="stats">
-        <div class="stat" data-reveal><b data-to="4" data-suffix="+">0</b><span>anos criando estratégia digital</span></div>
-        <div class="stat" data-reveal style="--d:90ms"><b data-to="2" data-suffix="">0</b><span>países atendidos: Brasil e EUA</span></div>
-        <div class="stat" data-reveal style="--d:180ms"><b data-to="12" data-suffix="">0</b><span>projetos publicados no Behance</span></div>
+        <div class="stat" data-reveal><b data-to="4" data-suffix="+">0</b><span data-i18n="process.stat1">anos criando estratégia digital</span></div>
+        <div class="stat" data-reveal style="--d:90ms"><b data-to="2" data-suffix="">0</b><span data-i18n="process.stat2">países atendidos: Brasil e EUA</span></div>
+        <div class="stat" data-reveal style="--d:180ms"><b data-to="12" data-suffix="">0</b><span data-i18n="process.stat3">projetos publicados no Behance</span></div>
       </div>
     </div>
     <div class="badge-wrap" data-reveal="scale">
       <div class="badge">
         <svg viewBox="0 0 300 300" id="badge-svg" aria-hidden="true"><defs><path id="circ" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
-          <text><textPath href="#circ">estratégia ✦ criação ✦ execução ✦ sua essência ✦ estratégia ✦ criação ✦</textPath></text></svg>
+          <text><textPath href="#circ" data-i18n="process.badge">estratégia ✦ criação ✦ execução ✦ sua essência ✦ estratégia ✦ criação ✦</textPath></text></svg>
         <div class="core"></div>
-        <div class="face-clip"><img src="assets/img/dani-evento-sorriso.webp" alt="Dani Meirelles sorrindo de óculos escuros" loading="lazy"></div>
+        <div class="face-clip"><img src="assets/img/dani-evento-sorriso.webp" data-i18n-attr="alt:process.badgeAlt" alt="Dani Meirelles sorrindo de óculos escuros" loading="lazy"></div>
       </div>
     </div>
   </div></section>
@@ -131,33 +131,33 @@
   <!-- 7. SOBRE A DANI -->
   <section class="block" id="sobre"><div class="wrap grid">
     <div class="shot" data-reveal="scale">
-      <div class="word" aria-hidden="true">oi, dani</div>
-      <img src="assets/img/dani-sorriso.webp" alt="Dani Meirelles, de cabelo ruivo e blusa preta, sorrindo" loading="lazy">
-      <div class="note" aria-hidden="true">prazer!
+      <div class="word" aria-hidden="true" data-i18n="about.word">oi, dani</div>
+      <img src="assets/img/dani-sorriso.webp" data-i18n-attr="alt:about.alt" alt="Dani Meirelles, de cabelo ruivo e blusa preta, sorrindo" loading="lazy">
+      <div class="note" aria-hidden="true"><span data-i18n="about.note">prazer!</span>
         <svg viewBox="0 0 64 48"><path d="M4 30c16-2 30-10 40-24M44 6l-12 2M44 6l0 12"/></svg></div>
     </div>
     <div>
-      <div class="kicker" data-reveal>Quem está por trás</div>
-      <h2 class="display" data-split>Prazer, *Dani* Meirelles.</h2>
-      <div class="role" data-reveal>CEO e estrategista do Studio Meirelles · Rio de Janeiro</div>
-      <p class="txt" data-reveal>Viciada no digital desde os primórdios da internet. Já trabalhei em lugar que não me valorizava, enfrentei ônibus lotado e salário atrasado, e escolhi empreender e investir em mim.</p>
-      <p class="txt" data-reveal>Hoje o studio cria estratégia, design e conteúdo para quem é ótima no que faz, mas ainda não aparece. Eu pago ferramentas, estudo, vou aos eventos e tenho equipamento próprio, porque o seu digital merece isso.</p>
-      <blockquote data-reveal>O CNPJ é uma extensão de quem eu sou no CPF.</blockquote>
+      <div class="kicker" data-reveal data-i18n="about.kicker">Quem está por trás</div>
+      <h2 class="display" data-split data-i18n="about.title">Prazer, *Dani* Meirelles.</h2>
+      <div class="role" data-reveal data-i18n="about.role">CEO e estrategista do Studio Meirelles · Rio de Janeiro</div>
+      <p class="txt" data-reveal data-i18n="about.p1">Viciada no digital desde os primórdios da internet. Já trabalhei em lugar que não me valorizava, enfrentei ônibus lotado e salário atrasado, e escolhi empreender e investir em mim.</p>
+      <p class="txt" data-reveal data-i18n="about.p2">Hoje o studio cria estratégia, design e conteúdo para quem é ótima no que faz, mas ainda não aparece. Eu pago ferramentas, estudo, vou aos eventos e tenho equipamento próprio, porque o seu digital merece isso.</p>
+      <blockquote data-reveal data-i18n="about.quote">O CNPJ é uma extensão de quem eu sou no CPF.</blockquote>
       <div class="specs" data-reveal>
-        <div><span>No mercado</span><b>+ de 4 anos</b></div>
-        <div><span>Atende</span><b>Brasil · EUA</b></div>
-        <div><span>Eventos</span><b>Conexão Social Media</b></div>
+        <div><span data-i18n="about.spec1.l">No mercado</span><b data-i18n="about.spec1.v">+ de 4 anos</b></div>
+        <div><span data-i18n="about.spec2.l">Atende</span><b data-i18n="about.spec2.v">Brasil · EUA</b></div>
+        <div><span data-i18n="about.spec3.l">Eventos</span><b data-i18n="about.spec3.v">Conexão Social Media</b></div>
       </div>
-      <div class="actions" data-reveal><a class="btn btn-accent" data-wa>Conversar com a Dani</a><a class="link-u" href="https://www.instagram.com/studiomeirelles.mkt/" target="_blank" rel="noopener">Ver o Instagram</a></div>
+      <div class="actions" data-reveal><a class="btn btn-accent" data-wa data-i18n="cta.about">Conversar com a Dani</a><a class="link-u" href="https://www.instagram.com/studiomeirelles.mkt/" target="_blank" rel="noopener" data-i18n="about.instagram">Ver o Instagram</a></div>
     </div>
   </div></section>
 
   <!-- 8. BASTIDORES (parede de stickers) -->
   <section class="block" id="bastidores"><div class="wrap">
     <div class="head">
-      <div class="kicker" data-reveal>Bastidores</div>
-      <h2 class="display" data-split>Sempre *estudando.*</h2>
-      <p data-reveal>Conexão Social Media em 2025 e 2026, o maior evento de social media da América Latina, Plug Social Day RJ em 2024 e 2025 e a mentoria Social Media CEO. Atualização constante pra entregar o melhor.</p>
+      <div class="kicker" data-reveal data-i18n="behind.kicker">Bastidores</div>
+      <h2 class="display" data-split data-i18n="behind.title">Sempre *estudando.*</h2>
+      <p data-reveal data-i18n="behind.text">Conexão Social Media em 2025 e 2026, o maior evento de social media da América Latina, Plug Social Day RJ em 2024 e 2025 e a mentoria Social Media CEO. Atualização constante pra entregar o melhor.</p>
     </div>
   </div>
     <div class="wall" id="wall" aria-hidden="true"></div>
@@ -165,29 +165,29 @@
 
   <!-- 9. PORTFÓLIO -->
   <section class="block" id="portfolio"><div class="wrap">
-    <div class="sec-head"><div><div class="kicker" data-reveal>Portfólio</div><h2 class="display" data-split style="margin-top:14px">Marcas que já passaram *por aqui.*</h2></div><p data-reveal>Identidades visuais e design para social media. O portfólio completo está no Behance.</p></div>
+    <div class="sec-head"><div><div class="kicker" data-reveal data-i18n="portfolio.kicker">Portfólio</div><h2 class="display" data-split style="margin-top:14px" data-i18n="portfolio.title">Marcas que já passaram *por aqui.*</h2></div><p data-reveal data-i18n="portfolio.sub">Identidades visuais e design para social media. O portfólio completo está no Behance.</p></div>
     <ul class="plist" id="plist"></ul>
-    <div style="margin-top:34px" data-reveal><a class="btn btn-solid" href="https://www.behance.net/ddb33e0f" target="_blank" rel="noopener">Ver tudo no Behance</a></div>
+    <div style="margin-top:34px" data-reveal><a class="btn btn-solid" href="https://www.behance.net/ddb33e0f" target="_blank" rel="noopener" data-i18n="portfolio.behance">Ver tudo no Behance</a></div>
   </div></section>
 
   <!-- 10. FAQ -->
   <section class="block" id="faq"><div class="wrap grid">
-    <div><div class="kicker" data-reveal>Perguntas frequentes</div><h2 class="display" data-split>Antes de você *me chamar.*</h2></div>
+    <div><div class="kicker" data-reveal data-i18n="faq.kicker">Perguntas frequentes</div><h2 class="display" data-split data-i18n="faq.title">Antes de você *me chamar.*</h2></div>
     <div data-reveal>
-      <details><summary>Em quanto tempo sai o primeiro conteúdo?<i aria-hidden="true">+</i></summary><p>Não na primeira semana, e isso é de propósito. Antes vem o alinhamento de expectativas e a imersão na sua área, no seu público e nos seus concorrentes. Sem esse processo, o conteúdo vira post genérico.</p></details>
-      <details><summary>Você atende só profissionais da saúde?<i aria-hidden="true">+</i></summary><p>O foco hoje é médicas e profissionais da saúde, mas o studio também cria para marcas pessoais e profissionais, inclusive fora do Brasil.</p></details>
-      <details><summary>Faz tráfego pago também?<i aria-hidden="true">+</i></summary><p>Sim. Meta Ads e Google Ads, integrados à estratégia de conteúdo.</p></details>
-      <details><summary>Atende fora do Rio de Janeiro?<i aria-hidden="true">+</i></summary><p>Sim. O trabalho é online e o studio já atende clientes no Brasil e nos Estados Unidos.</p></details>
-      <details><summary>Quanto custa?<i aria-hidden="true">+</i></summary><p>Depende do escopo: quais redes, quantos formatos e se entra tráfego pago. Me chama no WhatsApp ou responda o formulário que eu te explico.</p></details>
+      <details><summary><span data-i18n="faq.q1">Em quanto tempo sai o primeiro conteúdo?</span><i aria-hidden="true">+</i></summary><p data-i18n="faq.a1">Não na primeira semana, e isso é de propósito. Antes vem o alinhamento de expectativas e a imersão na sua área, no seu público e nos seus concorrentes. Sem esse processo, o conteúdo vira post genérico.</p></details>
+      <details><summary><span data-i18n="faq.q2">Você atende só profissionais da saúde?</span><i aria-hidden="true">+</i></summary><p data-i18n="faq.a2">O foco hoje é médicas e profissionais da saúde, mas o studio também cria para marcas pessoais e profissionais, inclusive fora do Brasil.</p></details>
+      <details><summary><span data-i18n="faq.q3">Faz tráfego pago também?</span><i aria-hidden="true">+</i></summary><p data-i18n="faq.a3">Sim. Meta Ads e Google Ads, integrados à estratégia de conteúdo.</p></details>
+      <details><summary><span data-i18n="faq.q4">Atende fora do Rio de Janeiro?</span><i aria-hidden="true">+</i></summary><p data-i18n="faq.a4">Sim. O trabalho é online e o studio já atende clientes no Brasil e nos Estados Unidos.</p></details>
+      <details><summary><span data-i18n="faq.q5">Quanto custa?</span><i aria-hidden="true">+</i></summary><p data-i18n="faq.a5">Depende do escopo: quais redes, quantos formatos e se entra tráfego pago. Me chama no WhatsApp ou responda o formulário que eu te explico.</p></details>
     </div>
   </div></section>
 
   <!-- 11. CTA FINAL -->
   <section class="block" id="final"><div class="wrap">
-    <div class="kicker" data-reveal>Sua presença no digital começa aqui</div>
-    <h2 class="display" data-split>Bora fazer o paciente certo *te encontrar?*</h2>
-    <p data-reveal>Me chama no WhatsApp. Se preferir, responda o formulário e eu volto com uma proposta pensada pra você.</p>
-    <div class="actions" data-reveal><a class="btn btn-dark" data-wa>Chamar no WhatsApp</a><a class="link-u" data-form="social">Prefiro o formulário</a></div>
+    <div class="kicker" data-reveal data-i18n="final.kicker">Sua presença no digital começa aqui</div>
+    <h2 class="display" data-split data-i18n="final.title">Bora fazer o paciente certo *te encontrar?*</h2>
+    <p data-reveal data-i18n="final.text">Me chama no WhatsApp. Se preferir, responda o formulário e eu volto com uma proposta pensada pra você.</p>
+    <div class="actions" data-reveal><a class="btn btn-dark" data-wa data-i18n="cta.whatsapp">Chamar no WhatsApp</a><a class="link-u" data-form="social" data-i18n="final.form">Prefiro o formulário</a></div>
   </div>
     <img class="sticker s1" src="assets/img/dani-evento-bracos-sticker.webp" alt="" loading="lazy">
     <img class="sticker s2" src="assets/img/dani-bone-sticker.webp" alt="" loading="lazy">
@@ -196,15 +196,15 @@
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><div class="brand">studio <b>meirelles</b></div><p class="blurb">Social media, design e tráfego pago com estratégia e a sua essência.</p></div>
-    <div><h5>Contato</h5><a data-wa>WhatsApp</a><a data-form="social">Gestão de redes · formulário</a><a data-form="identidade">Identidade visual · formulário</a></div>
-    <div><h5>Redes</h5><a href="https://www.instagram.com/studiomeirelles.mkt/" target="_blank" rel="noopener">@studiomeirelles.mkt</a><a href="https://www.instagram.com/danimeiirelles/" target="_blank" rel="noopener">@danimeiirelles</a><a href="https://www.behance.net/ddb33e0f" target="_blank" rel="noopener">Behance</a><a href="https://linktr.ee/studiomeirelles.mkt" target="_blank" rel="noopener">Linktree</a></div>
-    <div><h5>Studio</h5><span>Rio de Janeiro</span><span>Brasil · EUA</span><a href="#servicos">Serviços</a><a href="#faq">Perguntas</a></div>
+    <div><div class="brand">studio <b>meirelles</b></div><p class="blurb" data-i18n="footer.blurb">Social media, design e tráfego pago com estratégia e a sua essência.</p></div>
+    <div><h5 data-i18n="footer.contact">Contato</h5><a data-wa>WhatsApp</a><a data-form="social" data-i18n="footer.formSocial">Gestão de redes · formulário</a><a data-form="identidade" data-i18n="footer.formBrand">Identidade visual · formulário</a></div>
+    <div><h5 data-i18n="footer.social">Redes</h5><a href="https://www.instagram.com/studiomeirelles.mkt/" target="_blank" rel="noopener">@studiomeirelles.mkt</a><a href="https://www.instagram.com/danimeiirelles/" target="_blank" rel="noopener">@danimeiirelles</a><a href="https://www.behance.net/ddb33e0f" target="_blank" rel="noopener">Behance</a><a href="https://linktr.ee/studiomeirelles.mkt" target="_blank" rel="noopener">Linktree</a></div>
+    <div><h5 data-i18n="footer.studio">Studio</h5><span data-i18n="footer.city">Rio de Janeiro</span><span data-i18n="footer.country">Brasil · EUA</span><a href="#servicos" data-i18n="footer.services">Serviços</a><a href="#faq" data-i18n="footer.faq">Perguntas</a></div>
   </div>
-  <div class="note-l">© 2026 Studio Meirelles · Dani Meirelles</div>
+  <div class="note-l" data-i18n="footer.copy">© 2026 Studio Meirelles · Dani Meirelles</div>
 </div><div class="mega" id="ft-mega" aria-hidden="true">meirelles</div></footer>
 
-<a id="fab" data-wa aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+<a id="fab" data-wa data-i18n-attr="aria-label:ui.fab" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
 
 <script src="js/config.js"></script>
 <script src="js/scene.js"></script>
