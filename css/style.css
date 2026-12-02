@@ -24,6 +24,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -212,7 +213,7 @@ section.block{position:relative;padding-block:clamp(90px,13vw,170px)}
 @media (max-height:640px) and (min-width:761px){.card{aspect-ratio:auto;height:58vh}}
 
 /* PROCESSO + SELO */
-#processo{background:var(--bg);z-index:5}
+#processo{background:var(--bg);z-index:5;overflow:hidden}
 #processo .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center}
 #processo h2{font-size:clamp(40px,5.4vw,88px);margin:18px 0 18px}
 #processo .lead{color:var(--muted);max-width:46ch;margin-bottom:30px}
