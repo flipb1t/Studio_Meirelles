@@ -98,6 +98,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #header .lang-menu li.on .c{opacity:1}
 @media (max-width:900px){#header nav{display:none}}
 @media (max-width:420px){#header .bar{padding-left:16px;gap:10px}#header .bar-end{gap:6px}#header .lang-btn{padding:0 11px;gap:5px}#header .btn{padding:0 14px}}
+@media (max-width:400px){#header .bar{width:calc(100% - 20px);padding-left:14px;gap:8px}#header .logo{font-size:18px;white-space:nowrap}#header .logo small{display:none}#header .btn{padding:0 12px;gap:6px;font-size:12px}#header .btn .arrow{width:18px;height:18px}#header .lang-btn{min-width:0;padding:0 10px}}
+@media (max-width:350px){#header .btn .arrow{display:none}#header .lang-btn svg{display:none}#header .lang-btn{padding:0 9px}#header .btn{padding:0 11px}}
 
 /* SEQUÊNCIA */
 #sequence{position:relative;height:600vh}
