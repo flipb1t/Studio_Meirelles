@@ -5,7 +5,7 @@ window.I18N_DICT.en = {
     'meta.title': 'Studio Meirelles — social media & design',
     'meta.description': 'Social media management, design, branding and paid ads for doctors and healthcare professionals. Strategy, content and execution that sound like you. Based in Rio de Janeiro, serving Brazil and the US.',
     'meta.ogTitle': 'Studio Meirelles — social media & design',
-    'meta.ogDescription': 'You didn\'t spend years in med school to become your own social media manager. Strategy, content and execution that sound like you.',
+    'meta.ogDescription': 'You didn\'t spend years training to become your own social media manager. Strategy, content and execution that sound like you.',
     'skip': 'Skip the animation',
     'logo.tagline': 'social media & design',
     'nav.aria': 'Main',
@@ -17,7 +17,7 @@ window.I18N_DICT.en = {
     'sequence.aria': 'How your feed comes to life',
     'hint.scroll': 'Scroll',
     'manifesto.kicker': 'The truth nobody wants to hear',
-    'manifesto.fill': 'Right now, a patient is searching for your specialty. If they can\'t find you, they book with someone else. Not because that doctor is better than you. Because they *show* *up,* and *you* *don\'t.*',
+    'manifesto.fill': 'Right now, a patient is searching for your specialty. If you don\'t come up, the appointment goes to someone else. Not because they\'re better than you. Because they *show* *up,* and *you* *don\'t.*',
     'manifesto.sign': 'You take care of your patients. I\'ll take care of how they find you online.',
     'manifesto.note': 'your front desk isn\'t your social media manager',
     'manifesto.stickerAlt': 'Dani Meirelles wearing a black cap that says social media maker',
@@ -29,11 +29,11 @@ window.I18N_DICT.en = {
     'results.card4.sub': '+127 followers and 496 saves',
     'results.kicker': 'What actually matters',
     'results.title': 'Going viral with the wrong crowd <span class="hl">won\'t fill your schedule.</span>',
-    'results.text': 'Strategy first, viral second. The goal is for the right patient to stop scrolling, feel seen and think: she\'s the one I want to see.',
+    'results.text': 'Strategy first, viral second. The goal is for the right patient to stop scrolling, feel seen and think: that\'s who I want to see.',
     'cta.results': 'I want results like these',
-    'results.chat.aria': 'Messages from a client: Guys, the appointment requests won\'t stop. I can\'t keep up.',
+    'results.chat.aria': 'Messages from a client: OMG, the appointment requests won\'t stop. I can\'t keep up.',
     'results.chat.top': 'Client · healthcare<small>after the 225K-view post</small>',
-    'results.chat.msg1': 'Guys the appointment requests won\'t stop<small>now</small>',
+    'results.chat.msg1': 'OMG the appointment requests won\'t stop<small>now</small>',
     'results.chat.msg2': 'I can\'t keep up 😅<small>now</small>',
     'results.chat.src': 'Recreated from screenshots in the “Results” highlight.',
     'results.fine': 'Numbers from studio clients\' posts, taken from the insights shared in the “Results” highlight on Instagram.',
@@ -42,7 +42,7 @@ window.I18N_DICT.en = {
     'services.sub': 'Built for doctors and healthcare professionals, plus personal and professional brands in Brazil and the US.',
     'process.kicker': 'How I work',
     'process.title': 'Process before *posting.*',
-    'process.lead': '<q>Content delivered in week one is almost always a sign of no process.</q> That\'s why everything here happens in order.',
+    'process.lead': '<q>Content delivered in the first week almost always means there\'s no process.</q> That\'s why everything here happens in order.',
     'process.step1.title': 'Setting expectations',
     'process.step1.text': 'First, we agree on what I do, what I deliver and what I won\'t do. No empty promises.',
     'process.step2.title': 'Deep dive',
@@ -97,7 +97,7 @@ window.I18N_DICT.en = {
     'final.text': 'Message me on WhatsApp. Or fill out the form and I\'ll get back to you with a proposal built around you.',
     'cta.whatsapp': 'Message me on WhatsApp',
     'final.form': 'I\'d rather use the form',
-    'footer.blurb': 'Social media, design and paid ads, with strategy and your essence.',
+    'footer.blurb': 'Social media, design and paid ads, built on strategy and true to you.',
     'footer.contact': 'Contact',
     'footer.formSocial': 'Social media management · form',
     'footer.formBrand': 'Brand identity · form',
@@ -113,10 +113,10 @@ window.I18N_DICT.en = {
   },
   config: {
     chapters: [
-      { kicker: 'Studio Meirelles · social media & design', title: 'You didn\'t go to med school to run your own *social media.*', text: 'I bring the strategy, design and execution. You bring what nobody else has: you.', cta: 'Let\'s talk', link: 'How it works', aria: 'Go to step {n}' },
+      { kicker: 'Studio Meirelles · social media & design', title: 'You didn\'t train for years to run your own *social media.*', text: 'I bring the strategy, design and execution. You bring what nobody else has: you.', cta: 'Let\'s talk', link: 'How it works', aria: 'Go to step {n}' },
       { kicker: 'Step 01 —', title: 'First, I\n*listen.*', text: 'We set expectations and I dive in: who you are, how you treat patients, who you want to attract and what sets you apart.', cta: null, link: null, aria: 'Go to step {n}' },
       { kicker: 'Step 02 —', title: 'Every format\nhas a *job.*', text: 'Reels attract, carousels educate, stories sell, your bio tells them who you are. No random posts.', cta: null, link: null, aria: 'Go to step {n}' },
-      { kicker: 'Step 03 —', title: 'With your\n*essence.*', text: 'Content that makes the right patient stop scrolling, feel seen and think: she\'s the one I want to see.', cta: null, link: null, aria: 'Go to step {n}' },
+      { kicker: 'Step 03 —', title: 'With your\n*essence.*', text: 'Content that makes the right patient stop scrolling, feel seen and think: that\'s who I want to see.', cta: null, link: null, aria: 'Go to step {n}' },
       { kicker: 'Step 04 —', title: 'And then patients\n*find you.*', text: 'Not because someone else is better than you. Because now you\'re the one showing up.', cta: 'I want to show up', link: 'See results', aria: 'Go to step {n}' }
     ],
     marquee: {
@@ -137,8 +137,8 @@ window.I18N_DICT.en = {
     sequence: {
       formats: ['reels', 'carousel', 'stories', 'bio', 'highlights', 'ads'],
       highlights: ['Results', 'Services', 'About', 'Tips'],
-      notifications: ['7.6K likes', '+895 followers', '225K views', 'Guys, the appointment requests won\'t stop']
+      notifications: ['7.6K likes', '+895 followers', '225K views', 'OMG, the appointment requests won\'t stop']
     },
-    scene: { posts: 'posts', followers: 'followers', following: 'following', bio: 'social media & design · health', tagline: 'strategy · design · execution', bigWord1: 'social', bigWord2: 'media' }
+    scene: { posts: 'posts', followers: 'followers', following: 'following', bio: 'social media & design · healthcare', tagline: 'strategy · design · execution', bigWord1: 'social', bigWord2: 'media' }
   }
 };
