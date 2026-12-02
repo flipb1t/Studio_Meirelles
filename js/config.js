@@ -42,6 +42,10 @@ window.CONFIG = {
     ]
   },
 
+  // textos fixos desenhados dentro do canvas (formats, highlights e notifications ficam em sequence)
+  scene: { posts: 'posts', followers: 'seguidores', following: 'seguindo', bio: 'social media & design · saúde',
+           tagline: 'estratégia · criação · execução', bigWord1: 'social', bigWord2: 'media' },
+
   chapters: [
     { at: [0.00, 0.15], align: 'left', hero: true,
       kicker: 'Studio Meirelles · social media & design',
