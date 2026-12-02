@@ -1,0 +1,46 @@
+# Studio Meirelles
+
+> Studio de social media, design, identidade visual e tráfego pago para médicas e profissionais da saúde. Liderado por Dani Meirelles (CEO e estrategista), no Rio de Janeiro, com atendimento online ao Brasil e aos EUA. O site está em português, inglês, francês e espanhol.
+
+O Studio Meirelles cria estratégia, design e conteúdo para quem é ótima no que faz, mas ainda não aparece. O foco é médicas e profissionais da saúde, e o studio também atende marcas pessoais e profissionais, inclusive fora do Brasil. O trabalho começa por processo (alinhamento e imersão) antes do primeiro post.
+
+## Serviços
+
+- [Gestão de redes sociais](/): carro-chefe do studio. Estratégia, criação e execução de reels, carrosséis e stories.
+- [Identidade visual](/): marca do zero ou redesign, com briefing e reuniões de alinhamento.
+- [Design para social media](/): carrosséis e peças que comunicam antes do texto.
+- [Tráfego pago](/): Meta Ads e Google Ads, integrados à estratégia de conteúdo.
+- [Captação e story maker](/): gravação e stories no consultório ou em eventos.
+- [Planejamento estratégico](/): posicionamento, público, concorrentes e linha editorial antes do primeiro post.
+
+## Como funciona
+
+- [Alinhamento de expectativas](/#processo): combinam o que o studio faz, o que entrega e o que não faz. Sem promessa irreal.
+- [Imersão](/#processo): quem você é, como atende, qual paciente quer atrair, sua área, seu público e seus concorrentes.
+- [Conteúdo com a sua essência](/#processo): estratégia, criação e execução, com cada formato cumprindo uma função (reels atraem, carrosséis educam, stories vendem).
+- [Parceria de perto](/#processo): envolvimento, troca e construção conjunta, com contato direto com a Dani.
+
+Perguntas frequentes respondidas no site: o primeiro conteúdo não sai na primeira semana, de propósito, porque antes vêm o alinhamento e a imersão; o foco é saúde, mas também há marcas pessoais e profissionais; faz tráfego pago (Meta Ads e Google Ads); o trabalho é online e atende Brasil e EUA; o valor depende do escopo (redes, formatos e se entra tráfego pago) e é explicado pelo WhatsApp ou pelo formulário.
+
+## Sobre a Dani
+
+- [Dani Meirelles](/#sobre): CEO e estrategista do Studio Meirelles, no Rio de Janeiro. Mais de 4 anos no mercado. Aparece no site com formação e eventos como Conexão Social Media (2025 e 2026), Plug Social Day RJ (2024 e 2025) e a mentoria Social Media CEO.
+- [Instagram da Dani](https://www.instagram.com/danimeiirelles/): perfil pessoal @danimeiirelles.
+
+## Contato e links
+
+- [WhatsApp](https://wa.me/message/B4YB2CUNF36XF1): conversar com a Dani sobre o projeto.
+- [Formulário: gestão de redes sociais (saúde)](https://form.jotform.com/233263297472057): briefing para gestão de redes.
+- [Formulário: identidade visual](https://form.jotform.com/233263203740648): briefing para identidade visual.
+- [Instagram do studio](https://www.instagram.com/studiomeirelles.mkt/): @studiomeirelles.mkt.
+- [Behance](https://www.behance.net/ddb33e0f): portfólio de identidade visual, logomarcas e social media.
+- [Linktree](https://linktr.ee/studiomeirelles.mkt): todos os links do studio.
+
+## Idiomas
+
+O site é o mesmo em quatro idiomas, escolhidos pelo parâmetro `lang`. Este arquivo está em português; as versões abaixo mostram o conteúdo do site em outros idiomas.
+
+- [Português](/): idioma padrão.
+- [English](/?lang=en): site em inglês.
+- [Français](/?lang=fr): site em francês.
+- [Español](/?lang=es): site em espanhol.
