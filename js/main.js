@@ -133,32 +133,6 @@ C.services.forEach((s0, si) => {
 });
 }
 
-/* ---------- portfólio ---------- */
-function renderPortfolio(L) {
-const plist = $('#plist'), shown = [...plist.children].map(x => x.classList.contains('in')); plist.textContent = '';
-C.portfolio.forEach((p, pi) => {
-  const li = el('li'); li.dataset.reveal = ''; if (shown[pi]) li.classList.add('in'); const a = el('a'); setLink(a, p.href);
-  a.appendChild(el('span', 't', p.t)); a.appendChild(el('span', 'c', (L && L.portfolioCats && L.portfolioCats[p.c]) || p.c));
-  const go = el('span', 'go'); go.innerHTML = ARROW; a.appendChild(go); li.appendChild(a); plist.appendChild(li);
-});
-}
-
-/* ---------- parede de stickers ---------- */
-const MOB = [{ x: 4, y: 2, w: 32 }, { x: 46, y: 6, w: 48 }, { x: 40, y: 46, w: 54 }, { x: 6, y: 46, w: 26 }];
-const wallEls = C.wall.map((s, i) => {
-  const d = el('div', 'st'); let inner;
-  if (s.telao) { inner = el('div', 'telao'); const im = el('img'); im.src = s.telao; im.alt = ''; im.loading = 'lazy'; inner.appendChild(im); d.appendChild(inner); }
-  else { const im = el('img'); im.src = s.src; im.alt = ''; im.loading = 'lazy'; d.appendChild(im); }
-  if (s.cap) { const cp = el('span', 'cap', s.cap); cp.style.left = s.cx + '%'; cp.style.top = s.cy + '%'; d.appendChild(cp); }
-  $('#wall').appendChild(d); return { d, s, i };
-});
-function placeWall() {
-  wallEls.forEach(({ d, s, i }) => { const m = isMobile() ? MOB[i] : s;
-    d.style.left = m.x + '%'; d.style.top = m.y + '%'; d.style.width = m.w + 'vw'; });
-}
-
-function renderWall(L) { wallEls.forEach(({ d, s, i }) => { const cp = $('.cap', d); if (cp) cp.textContent = (L && L.wall && L.wall[i]) || s.cap; }); }
-
 /* ════════════════ HISTÓRIA: canvas guiado pela rolagem ════════════════ */
 const canvas = $('#seq-canvas'), ctx = canvas.getContext('2d');
 let W = 0, H = 0, DPR = 1, dirty = true;
@@ -190,12 +164,16 @@ function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = canvas.width = Math.round(canvas.clientWidth * DPR);
   H = canvas.height = Math.round(canvas.clientHeight * DPR);
-  sizeGallery(); placeWall(); dirty = true;
+  sizeGallery(); dirty = true;
 }
 
 /* ════════════════ LOOP ════════════════ */
 const seq = $('#sequence'), hint = $('#scroll-hint'), bar = $('#seq-progress'), header = $('#header');
-let curP = 0, lastY = scrollY, scrollVel = 0, tLast = performance.now(), clock = 0;
+// clique na seta: vai para a próxima etapa da história (ou para a próxima seção)
+hint.onclick = () => { const s = $('#sequence'), total = s.offsetHeight - innerHeight, p = clamp((scrollY - s.offsetTop) / total);
+  const next = C.chapters.find(ch => !ch.hero && (ch.at[0] + ch.at[1]) / 2 > p + .02);
+  scrollTo({ top: next ? s.offsetTop + total * (next.at[0] + next.at[1]) / 2 : s.offsetTop + s.offsetHeight, behavior: reduce ? 'auto' : 'smooth' }); };
+let curP = 0, lastY = scrollY, scrollVel = 0, tLast = performance.now(), clock = 0, lastMove = 0;
 const smooth = reduce ? 1 : C.sequence.smoothing;
 
 function seqProgress() { const r = seq.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
@@ -221,13 +199,13 @@ function updateChapters(p) {
 }
 
 const resWord = $('#res-word'), badge = $('#badge-svg'), mega = $('#ft-mega'), svSec = $('#servicos'), svTrack = $('#sv-track'), svBar = $('#sv-bar');
-const stickers = $$('.sticker[data-speed]'), wallSec = $('#bastidores');
+const stickers = $$('.sticker[data-speed]');
 let galleryShift = 0;
 function sizeGallery() { galleryShift = Math.max(0, svTrack.scrollWidth - innerWidth); svSec.style.height = (innerHeight + galleryShift) + 'px'; }
 
 function frame(now) {
   const dt = Math.min(64, now - tLast) / 1000; tLast = now; clock += dt;
-  const y = scrollY; scrollVel = lerp(scrollVel, (y - lastY) / Math.max(dt, .001), .15); lastY = y;
+  const y = scrollY; if (y !== lastY) lastMove = now; scrollVel = lerp(scrollVel, (y - lastY) / Math.max(dt, .001), .15); lastY = y;
   header.classList.toggle('scrolled', y > 30);
 
   // história
@@ -240,7 +218,9 @@ function frame(now) {
     dirty = false;
     updateChapters(curP);
     bar.style.width = (curP * 100) + '%';
-    hint.style.opacity = curP > .02 ? 0 : 1;
+    // seta "role para baixo": aparece no começo e sempre que a pessoa para de rolar no meio da história
+    hint.classList.toggle('off', !(curP < .02 || (curP < .97 && now - lastMove > 1300)));
+    hint.classList.toggle('mini', curP >= .02);
   }
 
   // manifesto
@@ -255,12 +235,10 @@ function frame(now) {
       f.style.transform = `translate3d(0,${(c * +f.dataset.speed).toFixed(1)}px,0) rotate(${(c * .05 + +f.dataset.rot).toFixed(1)}deg)`; });
     stickers.forEach(s => { const r = s.parentElement.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
       s.style.translate = `0 ${(c * +s.dataset.speed).toFixed(1)}px`; });
-    if (inView(wallSec)) wallEls.forEach(({ d, s }) => { const r = wallSec.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
-      d.style.transform = `translate3d(0,${(c * s.s).toFixed(1)}px,0) rotate(${(s.r + Math.sin(clock * .8 + s.x) * 1.5).toFixed(2)}deg)`; });
     badge.style.transform = `rotate(${(clock * 8 + y * .08) % 360}deg)`;
     const fp = secProgress($('footer'), 1, 1);
     mega.style.transform = `translateY(${lerp(45, 0, easeOut(clamp(fp * 1.6)))}%)`;
-  } else wallEls.forEach(({ d, s }) => { d.style.transform = `rotate(${s.r}deg)`; });
+  }
 
   // serviços: galeria horizontal
   const gp = clamp(-svSec.getBoundingClientRect().top / Math.max(1, svSec.offsetHeight - innerHeight));
@@ -286,10 +264,10 @@ function reveal() { if (revealed) return; revealed = true; setLoad(1); I18N.read
 function renderText() {
   const L = I18N.cfg();
   fmt = new Intl.NumberFormat(I18N.locale());
-  renderChapters(L); renderSplit(); renderManifesto(); renderTapes(L); renderServices(L); renderPortfolio(L); renderWall(L);
+  renderChapters(L); renderSplit(); renderManifesto(); renderTapes(L); renderServices(L);
   const q = (L && L.sequence) || {};
   scene.setText({ formats: q.formats || C.sequence.formats, highlights: q.highlights || C.sequence.highlights,
-    notifications: q.notifications || C.sequence.notifications.map(n => n.text), scene: (L && L.scene) || C.scene });
+    notifications: q.notifications || C.sequence.notifications.map(n => n.text), scene: Object.assign({}, C.scene, L && L.scene) });
   $$('b[data-to]').forEach(b => { if (b.dataset.done) b.textContent = fmt.format(+b.dataset.to) + (b.dataset.suffix || ''); });
   observeNew();
 }
