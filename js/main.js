@@ -293,9 +293,9 @@ function renderText() {
   $$('b[data-to]').forEach(b => { if (b.dataset.done) b.textContent = fmt.format(+b.dataset.to) + (b.dataset.suffix || ''); });
   observeNew();
 }
-function relayout() { const y = scrollY; resize(); if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' }); dirty = true; }
-I18N.ready.then(() => { renderText(); relayout(); });
-I18N.onChange(() => { renderText(); relayout(); });
+function refresh() { const y = scrollY; renderText(); resize(); if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' }); dirty = true; }
+I18N.ready.then(refresh);
+I18N.onChange(refresh);
 
 resize(); addEventListener('resize', resize);
 if (mode === 'frames') loadFrames(k => { setLoad(k); if (k >= .25) reveal(); });
