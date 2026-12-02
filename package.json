@@ -1,0 +1,10 @@
+{
+  "name": "studio-meirelles-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site scroll-story do Studio Meirelles (HTML/CSS/JS puro, sem build)",
+  "scripts": {
+    "dev": "npx --yes serve -l 3000 .",
+    "start": "npx --yes serve -l 3000 ."
+  }
+}
