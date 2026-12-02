@@ -15,12 +15,13 @@ window.I18N_DICT.es = {
     'nav.about': 'Sobre Dani',
     'cta.talk': 'Escríbeme',
     'sequence.aria': 'Así cobra vida tu feed',
-    'hint.scroll': 'Desliza',
+    'hint.scroll': 'desliza hacia abajo',
+    'hint.aria': 'Desliza a la siguiente sección',
     'manifesto.kicker': 'La verdad que nadie quiere oír',
     'manifesto.fill': 'Ahora mismo, un paciente está buscando tu especialidad. Si no te encuentra, pide cita con otra persona. No porque sea mejor que tú. Porque ella *aparece,* y *tú* *no.*',
     'manifesto.sign': 'Mientras tú te dedicas a tus pacientes, yo me encargo de tu presencia digital.',
     'manifesto.note': 'tu secretaria no es tu community manager',
-    'manifesto.stickerAlt': 'Dani Meirelles con gorra negra que dice social media maker',
+    'manifesto.stickerAlt': 'Dani Meirelles, pelirroja, con blusa negra',
     'results.word': 'Resultados',
     'results.views': 'visualizaciones',
     'results.card1.sub': 'en un post de una clienta del área de la salud, con +895 seguidores nuevos',
@@ -55,7 +56,7 @@ window.I18N_DICT.es = {
     'process.stat2': 'países atendidos: Brasil y EE. UU.',
     'process.stat3': 'proyectos publicados en Behance',
     'process.badge': 'estrategia ✦ creación ✦ ejecución ✦ tu esencia ✦ estrategia ✦ creación ✦',
-    'process.badgeAlt': 'Dani Meirelles sonriendo con gafas de sol',
+    'process.badgeAlt': 'Dani Meirelles, pelirroja, tocándose el cabello',
     'about.word': 'hola, dani',
     'about.alt': 'Dani Meirelles, pelirroja y con blusa negra, sonriendo',
     'about.note': '¡mucho gusto!',
@@ -73,13 +74,6 @@ window.I18N_DICT.es = {
     'about.spec3.v': 'Conexão Social Media',
     'cta.about': 'Hablar con Dani',
     'about.instagram': 'Ver mi Instagram',
-    'behind.kicker': 'Detrás de escena',
-    'behind.title': 'Siempre *aprendiendo.*',
-    'behind.text': 'Conexão Social Media en 2025 y 2026, el mayor evento de social media de América Latina; Plug Social Day RJ en 2024 y 2025, y la mentoría Social Media CEO. Me actualizo constantemente para darte lo mejor.',
-    'portfolio.kicker': 'Portafolio',
-    'portfolio.title': 'Marcas que ya pasaron *por aquí.*',
-    'portfolio.sub': 'Identidades visuales y diseño para redes sociales. El portafolio completo está en Behance.',
-    'portfolio.behance': 'Ver todo en Behance',
     'faq.kicker': 'Preguntas frecuentes',
     'faq.title': 'Antes de que *me escribas.*',
     'faq.q1': '¿Cuándo sale el primer contenido?',
@@ -132,13 +126,11 @@ window.I18N_DICT.es = {
       { tag: 'La base de todo', title: 'Planificación estratégica', desc: 'Posicionamiento, público, competencia y línea editorial antes del primer post.' }
     ],
     servicesAria: '{title}: escribir por WhatsApp',
-    portfolioCats: { 'Identidade visual': 'Identidad visual', 'Social media': 'Social media', 'Logomarca': 'Logotipo' },
-    wall: ['Conexão Social Media 2026', '3 días de inmersión', 'social media maker.', 'en pantalla: SMCEO 100K'],
     sequence: {
       formats: ['reels', 'carrusel', 'stories', 'bio', 'destacadas', 'anuncios'],
       highlights: ['Resultados', 'Servicios', 'Sobre', 'Tips'],
       notifications: ['7,6 mil me gusta', '+895 seguidores', '225 mil visualizaciones', '¡Me llueven solicitudes de cita!']
     },
-    scene: { posts: 'posts', followers: 'seguidores', following: 'seguidos', bio: 'social media & design · salud', tagline: 'estrategia · creación · ejecución', bigWord1: 'social', bigWord2: 'media' }
+    scene: { posts: 'posts', followers: 'seguidores', following: 'seguidos', bio: ['studio meirelles | social media & design', '+4 años creando estrategias digitales', 'Diseño | Social media | Anuncios'], follow: 'Seguir', message: 'Enviar mensaje', bigWord1: 'social', bigWord2: 'media' }
   }
 };

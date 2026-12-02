@@ -15,12 +15,13 @@ window.I18N_DICT.fr = {
     'nav.about': 'À propos de Dani',
     'cta.talk': 'Parlons-en',
     'sequence.aria': 'Comment votre feed prend vie',
-    'hint.scroll': 'Défilez',
+    'hint.scroll': 'faites défiler',
+    'hint.aria': 'Passer à la section suivante',
     'manifesto.kicker': 'La vérité que personne n’aime entendre',
     'manifesto.fill': 'En ce moment, un patient cherche votre spécialité. S’il ne vous trouve pas, il prend rendez-vous ailleurs. Pas parce que votre confrère est meilleur que vous. Parce qu’il *se montre,* et *vous,* *non.*',
     'manifesto.sign': 'Pendant que vous vous consacrez à vos patients, je m’occupe de votre présence en ligne.',
     'manifesto.note': 'votre secrétaire n’est pas votre community manager',
-    'manifesto.stickerAlt': 'Dani Meirelles avec une casquette noire où l’on peut lire social media maker',
+    'manifesto.stickerAlt': 'Dani Meirelles, cheveux roux et haut noir',
     'results.word': 'Résultats',
     'results.views': 'vues',
     'results.card1.sub': 'sur le post d’une cliente du secteur santé, avec +895 nouveaux abonnés',
@@ -55,7 +56,7 @@ window.I18N_DICT.fr = {
     'process.stat2': 'pays où le studio intervient : Brésil et États-Unis',
     'process.stat3': 'projets publiés sur Behance',
     'process.badge': 'stratégie ✦ création ✦ exécution ✦ votre singularité ✦ stratégie ✦ création ✦',
-    'process.badgeAlt': 'Dani Meirelles souriante, avec des lunettes de soleil',
+    'process.badgeAlt': 'Dani Meirelles, cheveux roux, la main dans les cheveux',
     'about.word': 'salut, dani',
     'about.alt': 'Dani Meirelles, cheveux roux et haut noir, souriante',
     'about.note': 'enchantée !',
@@ -73,13 +74,6 @@ window.I18N_DICT.fr = {
     'about.spec3.v': 'Conexão Social Media',
     'cta.about': 'Écrire à Dani',
     'about.instagram': 'Voir mon Instagram',
-    'behind.kicker': 'Coulisses',
-    'behind.title': 'Toujours *apprendre.*',
-    'behind.text': 'Conexão Social Media en 2025 et 2026, le plus grand événement dédié aux réseaux sociaux en Amérique latine, Plug Social Day RJ en 2024 et 2025 et le mentorat Social Media CEO. Je me forme en continu pour vous offrir le meilleur.',
-    'portfolio.kicker': 'Portfolio',
-    'portfolio.title': 'Des marques passées *par le studio.*',
-    'portfolio.sub': 'Identités visuelles et design pour les réseaux sociaux. Le portfolio complet est sur Behance.',
-    'portfolio.behance': 'Tout voir sur Behance',
     'faq.kicker': 'Questions fréquentes',
     'faq.title': 'Avant de *m’écrire.*',
     'faq.q1': 'Combien de temps avant le premier contenu ?',
@@ -132,13 +126,11 @@ window.I18N_DICT.fr = {
       { tag: 'La base', title: 'Planification stratégique', desc: 'Positionnement, public, concurrents et ligne éditoriale avant le premier post.' }
     ],
     servicesAria: '{title} : écrire sur WhatsApp',
-    portfolioCats: { 'Identidade visual': 'Identité visuelle', 'Social media': 'Réseaux sociaux', 'Logomarca': 'Logo' },
-    wall: ['Conexão Social Media 2026', '3 jours d’immersion', 'social media maker.', 'sur grand écran : SMCEO 100K'],
     sequence: {
       formats: ['reels', 'carrousel', 'stories', 'bio', 'à la une', 'pub'],
       highlights: ['Résultats', 'Services', 'À propos', 'Conseils'],
       notifications: ['7,6 k j’aime', '+895 abonnés', '225 k vues', 'Je croule sous les demandes de rdv']
     },
-    scene: { posts: 'posts', followers: 'abonnés', following: 'suivis', bio: 'social media & design · santé', tagline: 'stratégie · création · exécution', bigWord1: 'social', bigWord2: 'media' }
+    scene: { posts: 'posts', followers: 'abonnés', following: 'suivis', bio: ['studio meirelles | social media & design', '+ de 4 ans de stratégie digitale', 'Design | Social media | Publicité'], follow: 'Suivre', message: 'Écrire', bigWord1: 'social', bigWord2: 'media' }
   }
 };
