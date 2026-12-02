@@ -97,8 +97,9 @@ async function set(l) {
   if (!(await load(l))) return lang;
   try { localStorage.setItem(STORE, l); } catch (e) {}
   if (l === lang) return lang;
-  lang = l; apply(); syncMenu();
+  const y = scrollY; lang = l; apply(); syncMenu();
   listeners.forEach(fn => { try { fn(lang); } catch (e) { console.error(e); } });
+  if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
   return lang;
 }
 
