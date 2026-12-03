@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Quando o domínio existir, troque SEU-DOMINIO pelo domínio real e descomente a linha abaixo.
-# Sitemap: https://SEU-DOMINIO/sitemap.xml
+# Domínio provisório da Vercel; trocar quando houver domínio próprio.
+Sitemap: https://studiomeirelles-rho.vercel.app/sitemap.xml

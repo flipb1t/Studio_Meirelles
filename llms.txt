@@ -2,6 +2,8 @@
 
 > Studio de social media, design, identidade visual e tráfego pago para médicas e profissionais da saúde. Liderado por Dani Meirelles (CEO e estrategista), no Rio de Janeiro, com atendimento online ao Brasil e aos EUA. O site está em português, inglês, francês e espanhol.
 
+Site: https://studiomeirelles-rho.vercel.app/ (domínio provisório)
+
 O Studio Meirelles cria estratégia, design e conteúdo para quem é ótima no que faz, mas ainda não aparece. O foco é médicas e profissionais da saúde, e o studio também atende marcas pessoais e profissionais, inclusive fora do Brasil. O trabalho começa por processo (alinhamento e imersão) antes do primeiro post.
 
 ## Serviços
