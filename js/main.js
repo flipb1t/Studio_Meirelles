@@ -176,9 +176,14 @@ hint.onclick = () => { const s = $('#sequence'), total = s.offsetHeight - innerH
 let curP = 0, lastY = scrollY, scrollVel = 0, tLast = performance.now(), clock = 0, lastMove = 0;
 const smooth = reduce ? 1 : C.sequence.smoothing;
 
-function seqProgress() { const r = seq.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
-function secProgress(elm, start = 1, end = 0) { const r = elm.getBoundingClientRect(); return clamp((innerHeight * start - r.top) / (r.height + innerHeight * (start - end))); }
-function inView(elm) { const r = elm.getBoundingClientRect(); return r.bottom > -100 && r.top < innerHeight + 100; }
+// recebem o retângulo já lido: o quadro lê tudo antes de escrever (sem layout forçado)
+// VH = altura da janela lida uma vez por quadro (ler innerHeight entre escritas força layout no celular)
+let VH = innerHeight;
+function seqProgress(r) { return clamp(-r.top / (r.height - VH)); }
+function secProgress(r, start = 1, end = 0) { return clamp((VH * start - r.top) / (r.height + VH * (start - end))); }
+function inView(r) { return r.bottom > -100 && r.top < VH + 100; }
+const rect = elm => elm.getBoundingClientRect();
+const centerOff = r => r.top + r.height / 2 - VH / 2;
 
 function updateChapters(p) {
   let active = 0;
@@ -203,16 +208,31 @@ const stickers = $$('.sticker[data-speed]');
 let galleryShift = 0;
 function sizeGallery() { galleryShift = Math.max(0, svTrack.scrollWidth - innerWidth); svSec.style.height = (innerHeight + galleryShift) + 'px'; }
 
+const resSec = $('#resultados'), footer = $('footer');
 function frame(now) {
   const dt = Math.min(64, now - tLast) / 1000; tLast = now; clock += dt;
-  const y = scrollY; if (y !== lastY) lastMove = now; scrollVel = lerp(scrollVel, (y - lastY) / Math.max(dt, .001), .15); lastY = y;
+
+  // 1) leituras: todas antes de qualquer escrita de estilo
+  VH = innerHeight; const y = scrollY;
+  const seqR = rect(seq), mfR = rect(mf), svR = rect(svSec), svH = svSec.offsetHeight;
+  let tapeHalf, resWordR, resR, floatC, stickC, footR;
+  if (!reduce) {
+    tapeHalf = tapes.map(tp => tp.el.scrollWidth / 2);
+    resWordR = rect(resWord); resR = rect(resSec);
+    floatC = floaters.map(f => centerOff(rect(f)));
+    stickC = stickers.map(s => centerOff(rect(s.parentElement)));
+    footR = rect(footer);
+  }
+
+  // 2) cálculos e escritas
+  if (y !== lastY) lastMove = now; scrollVel = lerp(scrollVel, (y - lastY) / Math.max(dt, .001), .15); lastY = y;
   header.classList.toggle('scrolled', y > 30);
 
   // história
-  const targetP = seqProgress(); const prev = curP;
+  const targetP = seqProgress(seqR); const prev = curP;
   curP = lerp(curP, targetP, smooth); if (Math.abs(curP - targetP) < .0002) curP = targetP;
   const vel = curP - prev;
-  if (inView(seq)) {
+  if (inView(seqR)) {
     if (mode === 'frames') { if (dirty || vel !== 0) drawFrames(curP); }
     else scene.draw(ctx, W, H, curP, reduce ? 0 : clock, vel);
     dirty = false;
@@ -224,24 +244,23 @@ function frame(now) {
   }
 
   // manifesto
-  const mp = secProgress(mf, .9, .45);
+  const mp = secProgress(mfR, .9, .45);
   fillWords.forEach((w, i) => { w.style.opacity = (.14 + .86 * clamp(mp * fillWords.length * 1.1 - i)).toFixed(2); });
 
   if (!reduce) {
     const boost = 1 + Math.min(6, Math.abs(scrollVel) / 400);
-    tapes.forEach(tp => { tp.x -= tp.dir * 40 * boost * dt; const half = tp.el.scrollWidth / 2; if (tp.x < -half) tp.x += half; if (tp.x > 0) tp.x -= half; tp.el.style.transform = `translate3d(${tp.x}px,0,0)`; });
-    if (inView(resWord)) resWord.style.transform = `translate3d(${lerp(12, -48, secProgress($('#resultados')))}%,0,0)`;
-    floaters.forEach(f => { const rr = f.getBoundingClientRect(); const c = rr.top + rr.height / 2 - innerHeight / 2;
+    tapes.forEach((tp, i) => { tp.x -= tp.dir * 40 * boost * dt; const half = tapeHalf[i]; if (tp.x < -half) tp.x += half; if (tp.x > 0) tp.x -= half; tp.el.style.transform = `translate3d(${tp.x}px,0,0)`; });
+    if (inView(resWordR)) resWord.style.transform = `translate3d(${lerp(12, -48, secProgress(resR))}%,0,0)`;
+    floaters.forEach((f, i) => { const c = floatC[i];
       f.style.transform = `translate3d(0,${(c * +f.dataset.speed).toFixed(1)}px,0) rotate(${(c * .05 + +f.dataset.rot).toFixed(1)}deg)`; });
-    stickers.forEach(s => { const r = s.parentElement.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
-      s.style.translate = `0 ${(c * +s.dataset.speed).toFixed(1)}px`; });
+    stickers.forEach((s, i) => { s.style.translate = `0 ${(stickC[i] * +s.dataset.speed).toFixed(1)}px`; });
     badge.style.transform = `rotate(${(clock * 8 + y * .08) % 360}deg)`;
-    const fp = secProgress($('footer'), 1, 1);
+    const fp = secProgress(footR, 1, 1);
     mega.style.transform = `translateY(${lerp(45, 0, easeOut(clamp(fp * 1.6)))}%)`;
   }
 
   // serviços: galeria horizontal
-  const gp = clamp(-svSec.getBoundingClientRect().top / Math.max(1, svSec.offsetHeight - innerHeight));
+  const gp = clamp(-svR.top / Math.max(1, svH - VH));
   svTrack.style.transform = `translate3d(${-gp * galleryShift}px,0,0)`; svBar.style.transform = `scaleX(${gp})`;
 
   requestAnimationFrame(frame);
