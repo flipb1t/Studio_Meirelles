@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Domínio provisório da Vercel; trocar quando houver domínio próprio.
+Sitemap: https://studiomeirelles-rho.vercel.app/sitemap.xml

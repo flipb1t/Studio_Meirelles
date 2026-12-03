@@ -28,6 +28,8 @@
 
   function create(cfg, C) {
     const S = cfg.sequence;
+    // textos do canvas: lidos na hora do desenho, trocáveis por setText()
+    const T = { formats: S.formats, highlights: S.highlights, notifications: S.notifications.map(n => n.text), scene: Object.assign({}, cfg.scene) };
     const imgs = { portrait: null, smile: null, feed: [] };
 
     // peças: 9 posts (viram o grid), 6 formatos (etiquetas brancas), 11 ícones
@@ -37,7 +39,7 @@
     const iconCols = [C.accent, C.accent2, C.paper, C.accent, C.magenta, C.accent2, C.paper, C.accent, C.magenta, C.accent2, C.accent];
     const pieces = [];
     for (let i = 0; i < 9; i++) pieces.push({ type: 'tile', col: tileCols[i], idx: i });
-    S.formats.forEach((f, i) => pieces.push({ type: 'label', text: f, idx: i }));
+    T.formats.forEach((f, i) => pieces.push({ type: 'label', text: f, idx: i }));
     iconTypes.forEach((t, i) => pieces.push({ type: 'icon', icon: t, col: iconCols[i], idx: i }));
     pieces.forEach((pc, i) => Object.assign(pc, {
       a0: rnd() * Math.PI * 2, r0: .45 + rnd() * .6, spd: (rnd() < .5 ? -1 : 1) * (.05 + rnd() * .1),
@@ -45,6 +47,17 @@
       ring: i / pieces.length * Math.PI * 2 + rnd() * .2, rj: rnd()
     }));
     const hearts = Array.from({ length: 16 }, () => ({ c: Math.floor(rnd() * 9), o: rnd(), dx: rnd() - .5, s: .6 + rnd() * .8 }));
+
+    function setText(t) {
+      if (t.formats) T.formats = t.formats; if (t.highlights) T.highlights = t.highlights;
+      if (t.notifications) T.notifications = t.notifications; if (t.scene) T.scene = Object.assign({}, cfg.scene, t.scene);
+      pieces.forEach(pc => { if (pc.type === 'label' && T.formats[pc.idx] != null) pc.text = T.formats[pc.idx]; });
+    }
+    // reduz o corpo da fonte até o texto caber em maxW (palavras longas de outros idiomas)
+    function fit(g, str, wt, px, maxW, fam) {
+      g.font = font(wt, px, fam); const w = g.measureText(str).width;
+      if (w > maxW && w > 0) { px *= maxW / w; g.font = font(wt, px, fam); } return px;
+    }
 
     function load(onProgress) {
       const list = [['portrait', S.images.portrait], ['smile', S.images.smile], ...S.images.feed.map((s, i) => ['feed' + i, s])];
@@ -69,13 +82,13 @@
 
     function layout(W, H) {
       const mobile = W / H < .8;
-      const cy = mobile ? H * .345 : H * .52;
-      const PH = mobile ? Math.min(H * .46, W * 1.08) : Math.min(H * .74, W * .6);
+      const cy = mobile ? H * .345 : H * .5;
+      const PH = mobile ? Math.min(H * .46, W * 1.08) : Math.min(H * .7, W * .6);
       const PW = PH * .49, cx = W / 2;
       const x0 = cx - PW / 2, y0 = cy - PH / 2, b = PW * .035;
       const sx = x0 + b, sy = y0 + b, sw = PW - 2 * b, sh = PH - 2 * b;
-      const cell = sw / 3, gy = sy + sh * .5;
-      return { mobile, cx, cy, PW, PH, x0, y0, sx, sy, sw, sh, cell, gy,
+      const cell = sw / 3, cellH = cell * 4 / 3, gy = sy + sh * .465;
+      return { mobile, cx, cy, PW, PH, x0, y0, sx, sy, sw, sh, cell, cellH, gy,
         av: { x: sx + sw * .2, y: sy + sh * .17, r: sw * .115 }, U: Math.min(W, H) };
     }
 
@@ -93,7 +106,7 @@
     const font = (w, px, fam = 'Inter') => `${w} ${Math.round(px)}px "${fam}", system-ui, sans-serif`;
 
     function draw(g, W, H, p, t, vel) {
-      const L = layout(W, H), { cx, cy, PW, PH, sx, sy, sw, sh, cell, gy, av, U, mobile } = L;
+      const L = layout(W, H), { cx, cy, PW, PH, sx, sy, sw, sh, cell, cellH, gy, av, U, mobile } = L;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
 
@@ -116,24 +129,28 @@
       const bigA = 1 - range(p, .08, .22);
       if (bigA > 0) {
         g.save(); g.globalAlpha = bigA; g.textAlign = 'center'; g.textBaseline = 'middle';
-        const fs = mobile ? W * .27 : W * .19;
+        let fs = mobile ? W * .27 : W * .19;
+        const w1 = T.scene.bigWord1, w2 = T.scene.bigWord2, bx = mobile ? cx : cx + W * .16;
+        g.font = font(900, fs, 'Inter Tight');
+        const bw = Math.max(g.measureText(w1).width, g.measureText(w2).width), room = mobile ? W * .92 : Math.min(W * .56, bx * 1.8);
+        if (bw > room) fs *= room / bw;
         g.font = font(900, fs, 'Inter Tight'); g.lineWidth = Math.max(1, U * .0022); g.strokeStyle = 'rgba(255,79,163,.42)';
-        const bx = mobile ? cx : cx + W * .16;
-        g.strokeText('social', bx, H * (mobile ? .14 : .3)); g.strokeText('media', bx, H * (mobile ? .3 : .3) + fs * .86);
+        g.strokeText(w1, bx, H * (mobile ? .14 : .3)); g.strokeText(w2, bx, H * (mobile ? .3 : .3) + fs * .86);
         g.restore();
       }
 
       // ── Dani: posição inicial (pôster) → enquadramento do avatar
-      const pim = imgs.portrait, ar = 1400 / 1080;
+      const pim = imgs.portrait, F = S.images.portraitFace || { x: .5, y: .27, w: .34 };
+      const ar = pim ? pim.height / pim.width : 1.3;
       const hH0 = mobile ? H * .6 : H * .86;
       const start = { h: hH0, x: (mobile ? cx : cx + W * .16) - hH0 / ar / 2, y: (mobile ? H * .66 : H * 1.01) - hH0 };
-      const tw = (av.r * 2 * 1.05) / .34, th = tw * ar;          // rosto ≈ 34% da largura da imagem
-      const tgt = { h: th, x: av.x - tw * .5, y: av.y - th * .25 };
+      const tw = (av.r * 2 * 1.05) / F.w, th = tw * ar;          // o rosto preenche o avatar
+      const tgt = { h: th, x: av.x - tw * F.x, y: av.y - th * F.y };
       const cur = { h: lerp(start.h, tgt.h, kA), x: lerp(start.x, tgt.x, kA), y: lerp(start.y, tgt.y, kA) };
       const curW = cur.h / ar;
 
       // disco rosa atrás da Dani (vira o fundo do avatar)
-      const dR = lerp(start.h * .34, av.r, kA), dX = lerp(start.x + start.h / ar / 2, av.x, kA), dY = lerp(start.y + start.h * .42, av.y, kA);
+      const dR = lerp(start.h * .3, av.r, kA), dX = lerp(start.x + start.h / ar * F.x, av.x, kA), dY = lerp(start.y + start.h * (F.y + .12), av.y, kA);
 
       // ── celular
       const x0 = L.x0, y0 = L.y0, rad = PW * .16;
@@ -156,23 +173,31 @@
         g.fillStyle = 'rgba(255,255,255,.85)'; g.font = font(700, sw * .045); g.textAlign = 'left'; g.textBaseline = 'middle';
         g.fillText('9:41', sx + sw * .08, sy + sh * .033);
         g.font = font(700, sw * .052); g.fillText(cfg.brand.handle, sx + sw * .06, sy + sh * .085);
-        // números do perfil (esqueleto)
-        const lbls = ['posts', 'seguidores', 'seguindo'];
-        lbls.forEach((l, i) => { const x = sx + sw * (.46 + i * .19);
-          g.fillStyle = 'rgba(255,255,255,.9)'; rr(g, x - sw * .05, av.y - sh * .03, sw * .1, sh * .02, 4); g.fill();
-          g.fillStyle = 'rgba(255,255,255,.55)'; g.font = font(500, sw * .036); g.textAlign = 'center'; g.fillText(l, x, av.y + sh * .02); });
-        // bio
-        g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = font(700, sw * .045); g.fillText('Studio Meirelles', sx + sw * .07, sy + sh * .265);
-        g.fillStyle = 'rgba(255,255,255,.6)'; g.font = font(500, sw * .038); g.fillText('social media & design · saúde', sx + sw * .07, sy + sh * .295);
-        g.fillStyle = C.accent; g.fillText('estratégia · criação · execução', sx + sw * .07, sy + sh * .322);
+        // números do perfil
+        const PF = S.profile || {};
+        [[PF.posts, T.scene.posts], [PF.followers, T.scene.followers], [PF.following, T.scene.following]].forEach(([n, l], i) => { const x = sx + sw * (.47 + i * .185);
+          g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = font(700, sw * .05); g.fillText(n || '', x, av.y - sh * .012);
+          g.fillStyle = 'rgba(255,255,255,.75)'; fit(g, l, 400, sw * .036, sw * .18); g.fillText(l, x, av.y + sh * .02); });
+        // bio (3 linhas)
+        const bio = Array.isArray(T.scene.bio) ? T.scene.bio : [T.scene.bio];
+        g.textAlign = 'left'; g.fillStyle = '#fff'; fit(g, bio[0] || '', 700, sw * .04, sw * .88); g.fillText(bio[0] || '', sx + sw * .06, sy + sh * .255);
+        g.fillStyle = 'rgba(255,255,255,.85)';
+        bio.slice(1).forEach((t, k) => { fit(g, t, 400, sw * .036, sw * .88); g.fillText(t, sx + sw * .06, sy + sh * (.281 + k * .024)); });
+        // botões Seguir / Mensagem
+        const by = sy + sh * .34, bh = sh * .026;
+        rr(g, sx + sw * .06, by, sw * .42, bh, 6); g.fillStyle = '#4A5DF9'; g.fill();
+        rr(g, sx + sw * .51, by, sw * .43, bh, 6); g.fillStyle = 'rgba(255,255,255,.14)'; g.fill();
+        g.textAlign = 'center'; g.fillStyle = '#fff';
+        fit(g, T.scene.follow, 600, sw * .034, sw * .38); g.fillText(T.scene.follow, sx + sw * .27, by + bh / 2 + 1);
+        fit(g, T.scene.message, 600, sw * .034, sw * .39); g.fillText(T.scene.message, sx + sw * .725, by + bh / 2 + 1);
         // destaques
-        S.highlights.forEach((h, i) => {
-          const hx = sx + sw * (.15 + i * .235), hy = sy + sh * .39, hr = sw * .075;
+        T.highlights.forEach((h, i) => {
+          const hx = sx + sw * (.15 + i * .235), hy = sy + sh * .4, hr = sw * .068;
           const k = clamp(kD * 3 - i * .4);
           g.beginPath(); g.arc(hx, hy, hr, 0, 6.2832); g.fillStyle = '#1E1A28'; g.fill();
           if (k > 0) { g.save(); g.globalAlpha *= k; ball(g, hx, hy, hr * .84, [C.accent, C.accent2, C.magenta, C.accent][i]); icon(g, ['heart', 'star', 'user', 'bolt'][i], hx, hy, hr * .9, '#fff'); g.restore(); }
           g.lineWidth = Math.max(1, sw * .006); g.strokeStyle = 'rgba(255,255,255,.25)'; g.stroke();
-          g.fillStyle = 'rgba(255,255,255,.7)'; g.font = font(500, sw * .032); g.textAlign = 'center'; g.fillText(h, hx, hy + hr + sh * .02);
+          g.fillStyle = 'rgba(255,255,255,.7)'; fit(g, h, 500, sw * .032, sw * .23); g.textAlign = 'center'; g.fillText(h, hx, hy + hr + sh * .02);
         });
         // abas
         g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(sx, gy - sh * .03, sw, 1);
@@ -210,7 +235,7 @@
         const a = pc.a0 + tt * pc.spd;
         let x = ccx + Math.cos(a) * ex * pc.r0 + Math.sin(tt * .7 + pc.ph) * U * .01;
         let y = (mobile ? H * .34 : cy) + Math.sin(a) * ey * pc.r0 + Math.cos(tt * .9 + pc.ph) * U * .01;
-        { const fx = cur.x + curW * .54, fy = cur.y + cur.h * .27, fr = cur.h * .25 * (1 - kA);
+        { const fx = cur.x + curW * F.x, fy = cur.y + cur.h * F.y, fr = cur.h * .22 * (1 - kA);
           const dx = x - fx, dy = y - fy, dd = Math.hypot(dx, dy) || 1; if (dd < fr) { x = fx + dx / dd * fr; y = fy + dy / dd * fr; } }
         const kR = easeInOut(range(p, .17 + i * .003, .34 + i * .003));
         const ra = pc.ring + t * .04;
@@ -221,26 +246,26 @@
         let alpha = 1;
         if (pc.type === 'tile') {
           const kB = easeInOut(range(p, .36 + i * .012, .47 + i * .012));
-          const gx = sx + (i % 3) * cell + cell / 2, gyy = gy + Math.floor(i / 3) * cell + cell / 2;
-          x = lerp(x, gx, kB); y = lerp(y, gyy, kB); const sz = lerp(base * 1.4, cell - Math.max(1, sw * .006), kB); rot = lerp(rot, 0, kB);
+          const gx = sx + (i % 3) * cell + cell / 2, gyy = gy + Math.floor(i / 3) * cellH + cellH / 2, gap = Math.max(1, sw * .006);
+          x = lerp(x, gx, kB); y = lerp(y, gyy, kB); const sz = lerp(base * 1.4, cell - gap, kB), szh = lerp(base * 1.4, cellH - gap, kB); rot = lerp(rot, 0, kB);
           const ph = range(p, .44 + i * .012, .5 + i * .012);
-          g.save(); g.translate(x, y); g.rotate(rot);
-          if (kB >= 1) { g.beginPath(); g.rect(-sz / 2, -sz / 2, sz, sz); } else rr(g, -sz / 2, -sz / 2, sz, sz, sz * .16 * (1 - kB));
+          g.save(); if (kB > .9) { rr(g, sx, sy, sw, sh, rad * .82); g.clip(); } g.translate(x, y); g.rotate(rot);
+          if (kB >= 1) { g.beginPath(); g.rect(-sz / 2, -szh / 2, sz, szh); } else rr(g, -sz / 2, -szh / 2, sz, szh, sz * .16 * (1 - kB));
           g.fillStyle = pc.col; g.fill();
           if (ph < 1) { // "post" desenhado: barras de texto
             g.fillStyle = pc.col === C.paper ? 'rgba(14,12,19,.75)' : 'rgba(255,255,255,.9)';
             rr(g, -sz * .32, -sz * .2, sz * .64, sz * .1, sz); g.fill(); rr(g, -sz * .32, -sz * .02, sz * .44, sz * .1, sz); g.fill();
             g.fillStyle = pc.col === C.accent ? C.bg : C.accent; rr(g, -sz * .32, sz * .17, sz * .2, sz * .1, sz); g.fill();
           }
-          if (ph > 0 && imgs.feed[i]) { g.save(); g.globalAlpha = ph; g.beginPath(); g.rect(-sz / 2, -sz / 2, sz, sz); g.clip(); drawCover(g, imgs.feed[i], -sz / 2, -sz / 2, sz, sz); g.restore(); }
+          if (ph > 0 && imgs.feed[i]) { g.save(); g.globalAlpha = ph; g.beginPath(); g.rect(-sz / 2, -szh / 2, sz, szh); g.clip(); drawCover(g, imgs.feed[i], -sz / 2, -szh / 2, sz, szh); g.restore(); }
           g.restore();
           return;
         }
         alpha = 1 - .8 * range(p, .72, .82);
         g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(rot * (1 - kR * .7));
         if (pc.type === 'label') {
-          const fs = (mobile ? U * .036 : U * .024) * (1 + .12 * Math.sin(Math.PI * range(p, .38, .5)));
-          g.font = font(800, fs, 'Inter Tight'); const tw2 = g.measureText(pc.text).width;
+          let fs = (mobile ? U * .036 : U * .024) * (1 + .12 * Math.sin(Math.PI * range(p, .38, .5)));
+          fs = fit(g, pc.text, 800, fs, W * .4, 'Inter Tight'); const tw2 = g.measureText(pc.text).width;
           g.fillStyle = C.paper; g.fillRect(-tw2 / 2 - fs * .35, -fs * .7, tw2 + fs * .7, fs * 1.4);
           g.fillStyle = C.bg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pc.text, 0, fs * .04);
         } else {
@@ -254,7 +279,7 @@
         hearts.forEach(h => {
           const ph = (t * .32 + h.o) % 1, c = h.c;
           const hx = sx + (c % 3) * cell + cell / 2 + h.dx * cell * .6 + Math.sin(ph * 6 + h.o * 9) * cell * .12;
-          const hy = gy + Math.floor(c / 3) * cell + cell * .5 - ph * sh * .45;
+          const hy = gy + Math.floor(c / 3) * cellH + cellH * .5 - ph * sh * .45;
           g.save(); g.globalAlpha = kD * Math.sin(ph * Math.PI); icon(g, 'heart', hx, hy, sw * .07 * h.s, C.accent); g.restore();
         });
       }
@@ -272,10 +297,11 @@
       }
 
       // ── notificações
-      S.notifications.forEach((n, j) => {
+      S.notifications.forEach((n0, j) => {
         const k = range(p, .72 + j * .045, .79 + j * .045); if (k <= 0) return;
-        const e = easeBack(k), fs = mobile ? U * .034 : U * .021;
-        g.save(); g.font = font(600, fs); const tw3 = g.measureText(n.text).width;
+        const n = { icon: n0.icon, text: T.notifications[j] != null ? T.notifications[j] : n0.text };
+        const e = easeBack(k); let fs = mobile ? U * .034 : U * .021;
+        g.save(); fs = fit(g, n.text, 600, fs, (mobile ? W * .94 : W * .34) - fs * 3.6); const tw3 = g.measureText(n.text).width;
         const w = tw3 + fs * 3.6, h = fs * 2.6;
         let x, y = sy + sh * (.1 + j * .17);
         if (mobile) x = j % 2 ? cx + PW * .52 - w : cx - PW * .52;
@@ -294,7 +320,7 @@
       g.restore();
     }
 
-    return { load, draw };
+    return { load, draw, setText };
   }
 
   window.HeroScene = { create };

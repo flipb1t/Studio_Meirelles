@@ -40,42 +40,55 @@ function splitWords(node, str) {
 $$('[data-wa]').forEach(a => { setLink(a, 'whatsapp'); addArrow(a); });
 $$('[data-form]').forEach(a => setLink(a, a.dataset.form));
 
-/* ---------- capítulos da história ---------- */
+/* ---------- textos (reconstruídos a cada troca de idioma) ---------- */
+let chapEls = [], dots = [], fillWords = [], fmt = new Intl.NumberFormat('pt-BR');
 $('#sequence').style.height = C.sequence.scrollLength + 'vh';
-const chapEls = C.chapters.map((ch, idx) => {
-  const d = el('div', 'chapter ' + (ch.align || 'left') + (ch.hero ? ' hero' : ''));
-  if (ch.numeral) { const n = el('span', 'numeral', ch.numeral); n.setAttribute('aria-hidden', 'true'); d.appendChild(n); }
-  if (ch.kicker) d.appendChild(el('div', 'kicker', ch.kicker));
-  d.appendChild(splitWords(el(ch.hero ? 'h1' : 'h2', 'display'), ch.title));
-  if (ch.text) d.appendChild(el('p', null, ch.text));
-  if (ch.cta || ch.link) {
-    const act = el('div', 'actions');
-    if (ch.cta) { const a = el('a', 'btn btn-accent', ch.cta.label); setLink(a, ch.cta.href); addArrow(a); act.appendChild(a); }
-    if (ch.link) { const a = el('a', 'link-u', ch.link.label); setLink(a, ch.link.href); act.appendChild(a); }
-    d.appendChild(act);
-  }
-  $('#chapters').appendChild(d);
-  const dot = el('button'); dot.setAttribute('aria-label', 'Ir para a etapa ' + (idx + 1));
-  dot.onclick = () => { const s = $('#sequence'); const total = s.offsetHeight - innerHeight; const mid = (ch.at[0] + ch.at[1]) / 2;
-    scrollTo({ top: s.offsetTop + total * (ch.hero ? 0 : mid), behavior: reduce ? 'auto' : 'smooth' }); };
-  $('#seq-dots').appendChild(dot);
-  return d;
-});
-const dots = [...$('#seq-dots').children];
+const mf = $('#man-fill');
 
-/* ---------- títulos com cascata ---------- */
-$$('[data-split]').forEach(n => splitWords(n, n.textContent.trim()));
+function renderChapters(L) {
+  const host = $('#chapters'), dh = $('#seq-dots'); host.textContent = ''; dh.textContent = '';
+  chapEls = C.chapters.map((ch, idx) => {
+    const o = (L && L.chapters[idx]) || {};
+    const d = el('div', 'chapter ' + (ch.align || 'left') + (ch.hero ? ' hero' : ''));
+    if (ch.numeral) { const n = el('span', 'numeral', ch.numeral); n.setAttribute('aria-hidden', 'true'); d.appendChild(n); }
+    const kicker = o.kicker ?? ch.kicker, text = o.text ?? ch.text;
+    if (kicker) d.appendChild(el('div', 'kicker', kicker));
+    d.appendChild(splitWords(el(ch.hero ? 'h1' : 'h2', 'display'), o.title ?? ch.title));
+    if (text) d.appendChild(el('p', null, text));
+    if (ch.cta || ch.link) {
+      const act = el('div', 'actions');
+      if (ch.cta) { const a = el('a', 'btn btn-accent', o.cta ?? ch.cta.label); setLink(a, ch.cta.href); addArrow(a); act.appendChild(a); }
+      if (ch.link) { const a = el('a', 'link-u', o.link ?? ch.link.label); setLink(a, ch.link.href); act.appendChild(a); }
+      d.appendChild(act);
+    }
+    host.appendChild(d);
+    const dot = el('button'); dot.setAttribute('aria-label', (o.aria || 'Ir para a etapa {n}').replace('{n}', idx + 1));
+    dot.onclick = () => { const s = $('#sequence'); const total = s.offsetHeight - innerHeight; const mid = (ch.at[0] + ch.at[1]) / 2;
+      scrollTo({ top: s.offsetTop + total * (ch.hero ? 0 : mid), behavior: reduce ? 'auto' : 'smooth' }); };
+    dh.appendChild(dot);
+    return d;
+  });
+  dots = [...dh.children];
+}
 
-/* ---------- manifesto: palavras se preenchem ---------- */
-const mf = $('#man-fill'); const raw = mf.textContent.trim(); mf.textContent = '';
-let on = false;
-const fillWords = raw.split(/\s+/).map(w => { let s = w, k = on; if (s.startsWith('*')) { k = on = true; s = s.slice(1); }
-  if (s.endsWith('*')) { s = s.slice(0, -1); on = false; } const sp = el('span', k ? 'k' : null, s + ' '); mf.appendChild(sp); return sp; });
+/* títulos com cascata: o texto-fonte fica em data-src (o i18n.js o atualiza a cada idioma) */
+function renderSplit() {
+  $$('[data-split]').forEach(n => { if (n.dataset.src == null) n.dataset.src = n.textContent.trim(); splitWords(n, n.dataset.src); });
+}
+
+/* manifesto: palavras se preenchem. Separa só em espaço comum: preserva U+202F e NBSP do francês */
+function renderManifesto() {
+  if (mf.dataset.src == null) mf.dataset.src = mf.textContent.trim();
+  mf.textContent = ''; let on = false;
+  fillWords = mf.dataset.src.split(/[ \n\r\t]+/).filter(Boolean).map(w => { let s = w, k = on; if (s.startsWith('*')) { k = on = true; s = s.slice(1); }
+    if (s.endsWith('*')) { s = s.slice(0, -1); on = false; } const sp = el('span', k ? 'k' : null, s + ' '); mf.appendChild(sp); return sp; });
+}
 
 /* ---------- fitas ---------- */
 function fillTape(track, words) { for (let k = 0; k < 2; k++) { const g = el('span'); g.style.display = 'inline-flex';
   for (let r = 0; r < 3; r++) words.forEach(w => g.appendChild(el('span', null, w))); track.appendChild(g); } }
-fillTape($('#tape-a'), C.marquee.a); fillTape($('#tape-b'), C.marquee.b);
+function renderTapes(L) { const m = (L && L.marquee) || C.marquee;
+  [['#tape-a', m.a], ['#tape-b', m.b]].forEach(([id, w]) => { const t = $(id); t.textContent = ''; fillTape(t, w); }); }
 const tapes = [{ el: $('#tape-a'), x: 0, dir: 1 }, { el: $('#tape-b'), x: -200, dir: -1 }];
 
 /* ---------- flutuantes (bolhas de ícones) nos resultados ---------- */
@@ -105,9 +118,12 @@ const SVC_ICON = {
   compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z'
 };
 const CARD = { accent: [col.accent, col.bg], paper: [col.paper, col.bg], accent2: [col.accent2, col.paper], surface: ['#211C2C', col.ink], magenta: [col.magenta, col.paper], ink: [col.ink, col.bg] };
-C.services.forEach(s => {
+function renderServices(L) {
+$('#sv-track').textContent = '';
+C.services.forEach((s0, si) => {
+  const o = (L && L.services[si]) || {}, s = { ...s0, tag: o.tag ?? s0.tag, title: o.title ?? s0.title, desc: o.desc ?? s0.desc };
   const [bg, ink] = CARD[s.color] || CARD.accent;
-  const c = el('a', 'card'); setLink(c, 'whatsapp'); c.setAttribute('aria-label', s.title + ': falar no WhatsApp');
+  const c = el('a', 'card'); setLink(c, 'whatsapp'); c.setAttribute('aria-label', ((L && L.servicesAria) || '{title}: falar no WhatsApp').replace('{title}', s.title));
   c.style.setProperty('--card-bg', bg); c.style.setProperty('--card-ink', ink);
   c.appendChild(el('div', 'tag', s.tag));
   const v = el('div', 'visual'); const b = el('div', 'blob'); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${SVC_ICON[s.icon]}"/></svg>`; v.appendChild(b); c.appendChild(v);
@@ -115,26 +131,6 @@ C.services.forEach(s => {
   f.appendChild(t); f.appendChild(el('span', 'plus', '+')); c.appendChild(f);
   $('#sv-track').appendChild(c);
 });
-
-/* ---------- portfólio ---------- */
-C.portfolio.forEach(p => {
-  const li = el('li'); li.dataset.reveal = ''; const a = el('a'); setLink(a, p.href);
-  a.appendChild(el('span', 't', p.t)); a.appendChild(el('span', 'c', p.c));
-  const go = el('span', 'go'); go.innerHTML = ARROW; a.appendChild(go); li.appendChild(a); $('#plist').appendChild(li);
-});
-
-/* ---------- parede de stickers ---------- */
-const MOB = [{ x: 4, y: 2, w: 32 }, { x: 46, y: 6, w: 48 }, { x: 40, y: 46, w: 54 }, { x: 6, y: 46, w: 26 }];
-const wallEls = C.wall.map((s, i) => {
-  const d = el('div', 'st'); let inner;
-  if (s.telao) { inner = el('div', 'telao'); const im = el('img'); im.src = s.telao; im.alt = ''; im.loading = 'lazy'; inner.appendChild(im); d.appendChild(inner); }
-  else { const im = el('img'); im.src = s.src; im.alt = ''; im.loading = 'lazy'; d.appendChild(im); }
-  if (s.cap) { const cp = el('span', 'cap', s.cap); cp.style.left = s.cx + '%'; cp.style.top = s.cy + '%'; d.appendChild(cp); }
-  $('#wall').appendChild(d); return { d, s, i };
-});
-function placeWall() {
-  wallEls.forEach(({ d, s, i }) => { const m = isMobile() ? MOB[i] : s;
-    d.style.left = m.x + '%'; d.style.top = m.y + '%'; d.style.width = m.w + 'vw'; });
 }
 
 /* ════════════════ HISTÓRIA: canvas guiado pela rolagem ════════════════ */
@@ -168,24 +164,33 @@ function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = canvas.width = Math.round(canvas.clientWidth * DPR);
   H = canvas.height = Math.round(canvas.clientHeight * DPR);
-  sizeGallery(); placeWall(); dirty = true;
+  sizeGallery(); dirty = true;
 }
 
 /* ════════════════ LOOP ════════════════ */
 const seq = $('#sequence'), hint = $('#scroll-hint'), bar = $('#seq-progress'), header = $('#header');
-let curP = 0, lastY = scrollY, scrollVel = 0, tLast = performance.now(), clock = 0;
+// clique na seta: vai para a próxima etapa da história (ou para a próxima seção)
+hint.onclick = () => { const s = $('#sequence'), total = s.offsetHeight - innerHeight, p = clamp((scrollY - s.offsetTop) / total);
+  const next = C.chapters.find(ch => !ch.hero && (ch.at[0] + ch.at[1]) / 2 > p + .02);
+  scrollTo({ top: next ? s.offsetTop + total * (next.at[0] + next.at[1]) / 2 : s.offsetTop + s.offsetHeight, behavior: reduce ? 'auto' : 'smooth' }); };
+let curP = 0, lastY = scrollY, scrollVel = 0, tLast = performance.now(), clock = 0, lastMove = 0;
 const smooth = reduce ? 1 : C.sequence.smoothing;
 
-function seqProgress() { const r = seq.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
-function secProgress(elm, start = 1, end = 0) { const r = elm.getBoundingClientRect(); return clamp((innerHeight * start - r.top) / (r.height + innerHeight * (start - end))); }
-function inView(elm) { const r = elm.getBoundingClientRect(); return r.bottom > -100 && r.top < innerHeight + 100; }
+// recebem o retângulo já lido: o quadro lê tudo antes de escrever (sem layout forçado)
+// VH = altura da janela lida uma vez por quadro (ler innerHeight entre escritas força layout no celular)
+let VH = innerHeight;
+function seqProgress(r) { return clamp(-r.top / (r.height - VH)); }
+function secProgress(r, start = 1, end = 0) { return clamp((VH * start - r.top) / (r.height + VH * (start - end))); }
+function inView(r) { return r.bottom > -100 && r.top < VH + 100; }
+const rect = elm => elm.getBoundingClientRect();
+const centerOff = r => r.top + r.height / 2 - VH / 2;
 
 function updateChapters(p) {
   let active = 0;
   C.chapters.forEach((ch, i) => {
     const [a, b] = ch.at, fin = (b - a) * .22;
     let v = ch.hero ? 1 - range(p, b - fin, b) : range(p, a, a + fin) * (ch.last ? 1 : 1 - range(p, b - fin, b));
-    const e = chapEls[i];
+    const e = chapEls[i]; if (!e) return;
     e.style.opacity = v.toFixed(3);
     const off = (1 - v) * 40 * (p > (a + b) / 2 ? -1 : 1);
     e.style.transform = isMobile() ? `translateY(${off}px)` : `translateY(calc(-50% + ${off}px))`;
@@ -199,67 +204,95 @@ function updateChapters(p) {
 }
 
 const resWord = $('#res-word'), badge = $('#badge-svg'), mega = $('#ft-mega'), svSec = $('#servicos'), svTrack = $('#sv-track'), svBar = $('#sv-bar');
-const stickers = $$('.sticker[data-speed]'), wallSec = $('#bastidores');
+const stickers = $$('.sticker[data-speed]');
 let galleryShift = 0;
 function sizeGallery() { galleryShift = Math.max(0, svTrack.scrollWidth - innerWidth); svSec.style.height = (innerHeight + galleryShift) + 'px'; }
 
+const resSec = $('#resultados'), footer = $('footer');
 function frame(now) {
   const dt = Math.min(64, now - tLast) / 1000; tLast = now; clock += dt;
-  const y = scrollY; scrollVel = lerp(scrollVel, (y - lastY) / Math.max(dt, .001), .15); lastY = y;
+
+  // 1) leituras: todas antes de qualquer escrita de estilo
+  VH = innerHeight; const y = scrollY;
+  const seqR = rect(seq), mfR = rect(mf), svR = rect(svSec), svH = svSec.offsetHeight;
+  let tapeHalf, resWordR, resR, floatC, stickC, footR;
+  if (!reduce) {
+    tapeHalf = tapes.map(tp => tp.el.scrollWidth / 2);
+    resWordR = rect(resWord); resR = rect(resSec);
+    floatC = floaters.map(f => centerOff(rect(f)));
+    stickC = stickers.map(s => centerOff(rect(s.parentElement)));
+    footR = rect(footer);
+  }
+
+  // 2) cálculos e escritas
+  if (y !== lastY) lastMove = now; scrollVel = lerp(scrollVel, (y - lastY) / Math.max(dt, .001), .15); lastY = y;
   header.classList.toggle('scrolled', y > 30);
 
   // história
-  const targetP = seqProgress(); const prev = curP;
+  const targetP = seqProgress(seqR); const prev = curP;
   curP = lerp(curP, targetP, smooth); if (Math.abs(curP - targetP) < .0002) curP = targetP;
   const vel = curP - prev;
-  if (inView(seq)) {
+  if (inView(seqR)) {
     if (mode === 'frames') { if (dirty || vel !== 0) drawFrames(curP); }
     else scene.draw(ctx, W, H, curP, reduce ? 0 : clock, vel);
     dirty = false;
     updateChapters(curP);
     bar.style.width = (curP * 100) + '%';
-    hint.style.opacity = curP > .02 ? 0 : 1;
+    // seta "role para baixo": aparece no começo e sempre que a pessoa para de rolar no meio da história
+    hint.classList.toggle('off', !(curP < .02 || (curP < .97 && now - lastMove > 1300)));
+    hint.classList.toggle('mini', curP >= .02);
   }
 
   // manifesto
-  const mp = secProgress(mf, .9, .45);
+  const mp = secProgress(mfR, .9, .45);
   fillWords.forEach((w, i) => { w.style.opacity = (.14 + .86 * clamp(mp * fillWords.length * 1.1 - i)).toFixed(2); });
 
   if (!reduce) {
     const boost = 1 + Math.min(6, Math.abs(scrollVel) / 400);
-    tapes.forEach(tp => { tp.x -= tp.dir * 40 * boost * dt; const half = tp.el.scrollWidth / 2; if (tp.x < -half) tp.x += half; if (tp.x > 0) tp.x -= half; tp.el.style.transform = `translate3d(${tp.x}px,0,0)`; });
-    if (inView(resWord)) resWord.style.transform = `translate3d(${lerp(12, -48, secProgress($('#resultados')))}%,0,0)`;
-    floaters.forEach(f => { const rr = f.getBoundingClientRect(); const c = rr.top + rr.height / 2 - innerHeight / 2;
+    tapes.forEach((tp, i) => { tp.x -= tp.dir * 40 * boost * dt; const half = tapeHalf[i]; if (tp.x < -half) tp.x += half; if (tp.x > 0) tp.x -= half; tp.el.style.transform = `translate3d(${tp.x}px,0,0)`; });
+    if (inView(resWordR)) resWord.style.transform = `translate3d(${lerp(12, -48, secProgress(resR))}%,0,0)`;
+    floaters.forEach((f, i) => { const c = floatC[i];
       f.style.transform = `translate3d(0,${(c * +f.dataset.speed).toFixed(1)}px,0) rotate(${(c * .05 + +f.dataset.rot).toFixed(1)}deg)`; });
-    stickers.forEach(s => { const r = s.parentElement.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
-      s.style.translate = `0 ${(c * +s.dataset.speed).toFixed(1)}px`; });
-    if (inView(wallSec)) wallEls.forEach(({ d, s }) => { const r = wallSec.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
-      d.style.transform = `translate3d(0,${(c * s.s).toFixed(1)}px,0) rotate(${(s.r + Math.sin(clock * .8 + s.x) * 1.5).toFixed(2)}deg)`; });
+    stickers.forEach((s, i) => { s.style.translate = `0 ${(stickC[i] * +s.dataset.speed).toFixed(1)}px`; });
     badge.style.transform = `rotate(${(clock * 8 + y * .08) % 360}deg)`;
-    const fp = secProgress($('footer'), 1, 1);
+    const fp = secProgress(footR, 1, 1);
     mega.style.transform = `translateY(${lerp(45, 0, easeOut(clamp(fp * 1.6)))}%)`;
-  } else wallEls.forEach(({ d, s }) => { d.style.transform = `rotate(${s.r}deg)`; });
+  }
 
   // serviços: galeria horizontal
-  const gp = clamp(-svSec.getBoundingClientRect().top / Math.max(1, svSec.offsetHeight - innerHeight));
+  const gp = clamp(-svR.top / Math.max(1, svH - VH));
   svTrack.style.transform = `translate3d(${-gp * galleryShift}px,0,0)`; svBar.style.transform = `scaleX(${gp})`;
 
   requestAnimationFrame(frame);
 }
 
 /* ---------- revelações e contadores ---------- */
-const fmt = new Intl.NumberFormat('pt-BR');
 function countUp(b) { const to = +b.dataset.to, suf = b.dataset.suffix || '', t0 = performance.now(), dur = reduce ? 1 : 1700;
-  const tick = now => { const k = easeOut(clamp((now - t0) / dur)); b.textContent = fmt.format(Math.round(to * k)) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  const tick = now => { const k = easeOut(clamp((now - t0) / dur)); b.textContent = fmt.format(Math.round(to * k)) + suf; if (k < 1) requestAnimationFrame(tick); else b.dataset.done = '1'; }; requestAnimationFrame(tick); }
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
   e.target.querySelectorAll('b[data-to]').forEach(countUp); if (e.target.matches('b[data-to]')) countUp(e.target); }), { threshold: .18, rootMargin: '0px 0px -8% 0px' });
-$$('[data-reveal], [data-split]').forEach(n => io.observe(n));
+const observeNew = () => $$('[data-reveal], [data-split]').forEach(n => { if (!n.classList.contains('in')) io.observe(n); });
 $$('.res b[data-to]').forEach(b => { if (!b.closest('[data-reveal]')) io.observe(b); });
 
 /* ---------- partida ---------- */
 const plBar = $('#pl-bar'), plPct = $('#pl-pct'); let revealed = false;
 function setLoad(k) { plBar.style.width = (k * 100) + '%'; plPct.textContent = Math.round(k * 100) + '%'; }
-function reveal() { if (revealed) return; revealed = true; setLoad(1); setTimeout(() => $('#preloader').classList.add('done'), 250); }
+function reveal() { if (revealed) return; revealed = true; setLoad(1); I18N.ready.then(() => setTimeout(() => $('#preloader').classList.add('done'), 250)); }
+
+/* ---------- idioma: monta os textos e remonta a cada troca ---------- */
+function renderText() {
+  const L = I18N.cfg();
+  fmt = new Intl.NumberFormat(I18N.locale());
+  renderChapters(L); renderSplit(); renderManifesto(); renderTapes(L); renderServices(L);
+  const q = (L && L.sequence) || {};
+  scene.setText({ formats: q.formats || C.sequence.formats, highlights: q.highlights || C.sequence.highlights,
+    notifications: q.notifications || C.sequence.notifications.map(n => n.text), scene: Object.assign({}, C.scene, L && L.scene) });
+  $$('b[data-to]').forEach(b => { if (b.dataset.done) b.textContent = fmt.format(+b.dataset.to) + (b.dataset.suffix || ''); });
+  observeNew();
+}
+function refresh() { const y = scrollY; renderText(); resize(); if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' }); dirty = true; }
+I18N.ready.then(refresh);
+I18N.onChange(refresh);
 
 resize(); addEventListener('resize', resize);
 if (mode === 'frames') loadFrames(k => { setLoad(k); if (k >= .25) reveal(); });

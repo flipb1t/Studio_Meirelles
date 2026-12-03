@@ -21,17 +21,20 @@ window.CONFIG = {
      Se um dia houver vídeo, troque para 'frames' (ver README) sem mexer no resto. */
   sequence: {
     mode: 'procedural',
-    scrollLength: 600,          // altura da seção em vh (mais = animação mais lenta)
-    smoothing: 0.1,             // 0.05 = bem macio · 1 = sem suavização
+    scrollLength: 460,          // altura da seção em vh (mais = animação mais lenta)
+    smoothing: 0.13,            // 0.05 = bem macio · 1 = sem suavização
     frames: { path: 'assets/frames/desktop/frame_####.webp', count: 240, start: 1,
               mobilePath: 'assets/frames/mobile/frame_####.webp', mobileCount: 240 },
     images: {
-      portrait: 'assets/img/dani-retrato.webp',   // abre a história
+      portrait: 'assets/img/dani-retrato.webp',   // abre a história e vira o avatar
+      portraitFace: { x: .55, y: .25, w: .36 },   // centro e largura do rosto (fração da imagem)
       smile:    'assets/img/dani-sorriso.webp',   // sai do celular no final
       feed: ['assets/img/feed-1.webp','assets/img/feed-2.webp','assets/img/feed-3.webp',
              'assets/img/feed-4.webp','assets/img/feed-5.webp','assets/img/feed-6.webp',
              'assets/img/feed-7.webp','assets/img/feed-8.webp','assets/img/feed-9.webp']
     },
+    // perfil desenhado no celular (números de 02/12/2026; atualize quando quiser)
+    profile: { posts: '64', followers: '505', following: '271' },
     formats: ['reels', 'carrossel', 'stories', 'bio', 'destaques', 'tráfego'],
     highlights: ['Resultados', 'Serviços', 'Sobre', 'Dicas'],
     notifications: [
@@ -41,6 +44,11 @@ window.CONFIG = {
       { icon: 'chat',   text: 'Gente, tá cheio de pedido de consulta' }
     ]
   },
+
+  // textos fixos desenhados dentro do canvas (formats, highlights e notifications ficam em sequence)
+  scene: { posts: 'posts', followers: 'seguidores', following: 'seguindo',
+           bio: ['studio meirelles | social media & design', '+ de 4 anos criando estratégias digitais', 'Design | Social media | Tráfego pago'],
+           follow: 'Seguir', message: 'Enviar mensagem', bigWord1: 'social', bigWord2: 'media' },
 
   chapters: [
     { at: [0.00, 0.15], align: 'left', hero: true,
@@ -75,26 +83,5 @@ window.CONFIG = {
     { tag: 'Anúncios', title: 'Tráfego pago', desc: 'Meta Ads e Google Ads levando o conteúdo certo a quem procura você.', color: 'surface', icon: 'target' },
     { tag: 'Presencial', title: 'Captação e story maker', desc: 'Gravação e stories no seu consultório ou evento.', color: 'magenta', icon: 'camera' },
     { tag: 'Base de tudo', title: 'Planejamento estratégico', desc: 'Posicionamento, público, concorrentes e linha editorial antes do primeiro post.', color: 'ink', icon: 'compass' }
-  ],
-
-  portfolio: [
-    { t: 'Dr. Paulo Nava', c: 'Identidade visual', href: 'https://www.instagram.com/studiomeirelles.mkt/p/DHlhs0rv-Y5/' },
-    { t: 'Newin Móveis Planejados', c: 'Identidade visual', href: 'https://www.behance.net/gallery/194315237/Newin-Moveis-Planejados-Identidade-visual' },
-    { t: 'Redesign Gauchinho', c: 'Identidade visual', href: 'https://www.behance.net/gallery/180002241/Redesign-Gauchinho' },
-    { t: 'Capital Próprio', c: 'Identidade visual', href: 'https://www.behance.net/gallery/179999683/Identidade-Visual-Capital-proprio' },
-    { t: 'Cross Elevadores', c: 'Identidade visual', href: 'https://www.behance.net/gallery/160093277/Identidade-Visual-Cross-Elevadores' },
-    { t: 'Casa Comfort', c: 'Identidade visual', href: 'https://www.behance.net/gallery/160094141/identidade-Visual-Casa-Comfort' },
-    { t: 'Design para social media', c: 'Social media', href: 'https://www.behance.net/gallery/240204515/Design-para-social-media' },
-    { t: 'Social media · Estética', c: 'Social media', href: 'https://www.behance.net/gallery/142174813/Social-Media-Esttica' },
-    { t: 'Harmonização Facial', c: 'Logomarca', href: 'https://www.behance.net/gallery/148006731/Logomarca-Harmonizacao-Facial' },
-    { t: 'Florentina’s Doces Artesanais', c: 'Logomarca', href: 'https://www.behance.net/gallery/140781207/Logomarca-Florentinas-doces-artesanais' }
-  ],
-
-  // parede de stickers (x, y em % da seção · w = largura em vw · r = rotação · s = parallax)
-  wall: [
-    { src: 'assets/img/dani-evento-corpo-sticker.webp', x: 56, y: 6, w: 13, r: -6, s: -.14, cap: 'Conexão Social Media 2026', cx: -40, cy: -6 },
-    { src: 'assets/img/dani-evento-sorriso-sticker.webp', x: 75, y: 26, w: 18, r: 7, s: -.22, cap: '3 dias de imersão', cx: 30, cy: 94 },
-    { src: 'assets/img/dani-bone-sticker.webp', x: 47, y: 47, w: 19, r: -4, s: -.18, cap: 'social media maker.', cx: -18, cy: 96 },
-    { telao: 'assets/img/telao-smceo.webp', x: 24, y: 60, w: 9, r: -9, s: -.1, cap: 'no telão: SMCEO 100K', cx: -60, cy: 102 }
   ]
 };
