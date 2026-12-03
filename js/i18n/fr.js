@@ -2,9 +2,9 @@ window.I18N_DICT = window.I18N_DICT || {};
 window.I18N_DICT.fr = {
   lang: 'fr', label: 'Français', short: 'FR',
   text: {
-    'meta.title': 'Studio Meirelles — réseaux sociaux & design',
-    'meta.description': 'Réseaux sociaux, design, identité visuelle et publicité en ligne pour les médecins et professionnels de santé. Stratégie, création et exécution, à votre image. Rio de Janeiro · Brésil et États-Unis.',
-    'meta.ogTitle': 'Studio Meirelles — réseaux sociaux & design',
+    'meta.title': 'Studio Meirelles — social media & design',
+    'meta.description': 'Social media, design, identité visuelle et publicité en ligne pour les médecins et professionnels de santé. Stratégie, création et exécution, à votre image. Rio de Janeiro · Brésil et États-Unis.',
+    'meta.ogTitle': 'Studio Meirelles — social media & design',
     'meta.ogDescription': 'Vous n’avez pas fait toutes ces études pour devenir community manager. Stratégie, création et exécution, à votre image.',
     'skip': 'Passer l’animation',
     'logo.tagline': 'social media & design',
@@ -91,7 +91,7 @@ window.I18N_DICT.fr = {
     'final.text': 'Écrivez-moi sur WhatsApp. Ou, si vous préférez, remplissez le formulaire et je reviens vers vous avec une proposition sur mesure.',
     'cta.whatsapp': 'Écrire sur WhatsApp',
     'final.form': 'Je préfère le formulaire',
-    'footer.blurb': 'Réseaux sociaux, design et publicité en ligne : une stratégie à votre image.',
+    'footer.blurb': 'Social media, design et publicité en ligne : une stratégie à votre image.',
     'footer.contact': 'Contact',
     'footer.formSocial': 'Gestion des réseaux · formulaire',
     'footer.formBrand': 'Identité visuelle · formulaire',
@@ -107,7 +107,7 @@ window.I18N_DICT.fr = {
   },
   config: {
     chapters: [
-      { kicker: 'Studio Meirelles · réseaux sociaux & design', title: 'Vous n’avez pas tant étudié pour être *community manager.*', text: 'Moi, j’apporte la stratégie, la création et l’exécution. Vous, ce que personne d’autre n’a : votre singularité.', cta: 'Parlons-en', link: 'Comment ça marche', aria: 'Aller à l’étape {n}' },
+      { kicker: 'Studio Meirelles · social media & design', title: 'Vous n’avez pas tant étudié pour être *community manager.*', text: 'Moi, j’apporte la stratégie, la création et l’exécution. Vous, ce que personne d’autre n’a : votre singularité.', cta: 'Parlons-en', link: 'Comment ça marche', aria: 'Aller à l’étape {n}' },
       { kicker: 'Étape 01 —', title: 'D’abord,\nje vous *écoute.*', text: 'Des attentes claires et une immersion : qui vous êtes, comment vous exercez, quel patient vous voulez attirer et ce qui vous distingue.', cta: null, link: null, aria: 'Aller à l’étape {n}' },
       { kicker: 'Étape 02 —', title: 'Chaque format\na son *rôle.*', text: 'Les reels attirent, les carrousels éduquent, les stories vendent, la bio vous présente. Zéro post au hasard.', cta: null, link: null, aria: 'Aller à l’étape {n}' },
       { kicker: 'Étape 03 —', title: 'À votre\n*image.*', text: 'Du contenu qui arrête le bon patient, lui parle et lui fait dire : « c’est avec elle que je veux prendre rendez-vous ».', cta: null, link: null, aria: 'Aller à l’étape {n}' },
@@ -115,12 +115,12 @@ window.I18N_DICT.fr = {
     ],
     marquee: {
       a: ['La stratégie avant le buzz', 'L’esthétique attire, le contenu convertit', 'Votre secrétaire n’est pas votre community manager', 'Les likes ne paient pas les factures', 'Le design aussi fait vendre'],
-      b: ['Gestion des réseaux', 'Identité visuelle', 'Design pour les réseaux sociaux', 'Publicité en ligne', 'Tournage sur place', 'Brésil + États-Unis']
+      b: ['Gestion des réseaux', 'Identité visuelle', 'Design social media', 'Publicité en ligne', 'Tournage sur place', 'Brésil + États-Unis']
     },
     services: [
       { tag: 'Phare', title: 'Gestion des réseaux sociaux', desc: 'Stratégie, création et exécution de reels, carrousels et stories.' },
       { tag: 'Marque', title: 'Identité visuelle', desc: 'Création de A à Z ou refonte, avec brief et réunions de cadrage.' },
-      { tag: 'Visuels', title: 'Design pour les réseaux sociaux', desc: 'Carrousels et visuels qui parlent avant même le texte.' },
+      { tag: 'Visuels', title: 'Design social media', desc: 'Carrousels et visuels qui parlent avant même le texte.' },
       { tag: 'Publicité', title: 'Publicité en ligne', desc: 'Meta Ads et Google Ads pour montrer le bon contenu à ceux qui vous cherchent.' },
       { tag: 'Sur place', title: 'Tournage et story maker', desc: 'Tournage et stories dans votre cabinet ou lors de vos événements.' },
       { tag: 'La base', title: 'Planification stratégique', desc: 'Positionnement, public, concurrents et ligne éditoriale avant le premier post.' }

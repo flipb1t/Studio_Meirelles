@@ -32,9 +32,9 @@ window.I18N_DICT.en = {
     'results.title': 'Going viral with the wrong crowd <span class="hl">won\'t fill your schedule.</span>',
     'results.text': 'Strategy first, viral second. The goal is for the right patient to stop scrolling, feel seen and think: that\'s who I want to see.',
     'cta.results': 'I want results like these',
-    'results.chat.aria': 'Messages from a client: OMG, the appointment requests won\'t stop. I can\'t keep up.',
+    'results.chat.aria': 'Messages from a client: Help! The appointment requests won\'t stop. I can\'t keep up.',
     'results.chat.top': 'Client · healthcare<small>after the 225K-view post</small>',
-    'results.chat.msg1': 'OMG the appointment requests won\'t stop<small>now</small>',
+    'results.chat.msg1': 'Help! the appointment requests won\'t stop<small>now</small>',
     'results.chat.msg2': 'I can\'t keep up 😅<small>now</small>',
     'results.chat.src': 'Recreated from screenshots in the “Results” highlight.',
     'results.fine': 'Numbers from studio clients\' posts, taken from the insights shared in the “Results” highlight on Instagram.',
@@ -129,7 +129,7 @@ window.I18N_DICT.en = {
     sequence: {
       formats: ['reels', 'carousel', 'stories', 'bio', 'highlights', 'ads'],
       highlights: ['Results', 'Services', 'About', 'Tips'],
-      notifications: ['7.6K likes', '+895 followers', '225K views', 'OMG, the appointment requests won\'t stop']
+      notifications: ['7.6K likes', '+895 followers', '225K views', 'Help! the appointment requests won\'t stop']
     },
     scene: { posts: 'posts', followers: 'followers', following: 'following', bio: ['studio meirelles | social media & design', '4+ years building digital strategies', 'Design | Social media | Paid ads'], follow: 'Follow', message: 'Message', bigWord1: 'social', bigWord2: 'media' }
   }

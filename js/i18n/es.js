@@ -115,12 +115,12 @@ window.I18N_DICT.es = {
     ],
     marquee: {
       a: ['Estrategia antes que viralidad', 'La estética atrae, el contenido convierte', 'Tu secretaria no es tu community manager', 'Los likes no pagan las cuentas', 'El diseño también vende'],
-      b: ['Gestión de redes', 'Identidad visual', 'Diseño para redes sociales', 'Publicidad digital', 'Producción presencial', 'Brasil + EE. UU.']
+      b: ['Gestión de redes', 'Identidad visual', 'Diseño para social media', 'Publicidad digital', 'Producción presencial', 'Brasil + EE. UU.']
     },
     services: [
       { tag: 'Estrella', title: 'Gestión de redes sociales', desc: 'Estrategia, creación y ejecución de reels, carruseles y stories.' },
       { tag: 'Marca', title: 'Identidad visual', desc: 'Marca desde cero o rediseño, con briefing y reuniones de alineación.' },
-      { tag: 'Piezas', title: 'Diseño para redes sociales', desc: 'Carruseles y piezas que comunican antes que el texto.' },
+      { tag: 'Piezas', title: 'Diseño para social media', desc: 'Carruseles y piezas que comunican antes que el texto.' },
       { tag: 'Anuncios', title: 'Publicidad digital', desc: 'Meta Ads y Google Ads para llevar el contenido correcto a quien te está buscando.' },
       { tag: 'Presencial', title: 'Producción y story maker', desc: 'Grabación y stories en tu consultorio o evento.' },
       { tag: 'La base de todo', title: 'Planificación estratégica', desc: 'Posicionamiento, público, competencia y línea editorial antes del primer post.' }
