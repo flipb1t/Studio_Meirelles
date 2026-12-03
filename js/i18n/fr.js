@@ -131,6 +131,6 @@ window.I18N_DICT.fr = {
       highlights: ['Résultats', 'Services', 'À propos', 'Conseils'],
       notifications: ['7,6 k j’aime', '+895 abonnés', '225 k vues', 'Je croule sous les demandes de rdv']
     },
-    scene: { posts: 'posts', followers: 'abonnés', following: 'suivis', bio: ['studio meirelles | social media & design', '+ de 4 ans de stratégie digitale', 'Design | Social media | Publicité'], follow: 'Suivre', message: 'Écrire', bigWord1: 'social', bigWord2: 'media' }
+    scene: { posts: 'posts', followers: 'abonnés', following: 'suivis', bio: ['studio meirelles | social media & design', '+ de 4 ans de stratégie digitale', 'Design | Social media | Publicité'], follow: 'Suivre', message: 'Message', bigWord1: 'social', bigWord2: 'media' }
   }
 };
