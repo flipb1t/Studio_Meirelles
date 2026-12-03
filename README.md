@@ -2,7 +2,7 @@
 
 Site de uma página no padrão do `scroll-story-template.html`: um único plano em canvas guiado pela rolagem, com capítulos que entram e saem dos lados, e depois as seções da marca.
 
-**Stack:** HTML + CSS + JavaScript puro (sem build). Abre com duplo clique no `index.html` e sobe em qualquer hospedagem estática (Vercel, Netlify, GitHub Pages, Hostinger).
+**Stack:** HTML + CSS + JavaScript puro (sem build). Abre com duplo clique no `index.html` e hospedado na Vercel (serve em qualquer hospedagem estática).
 
 ```bash
 npm run dev        # servidor local em http://localhost:3000 (usa npx serve)
@@ -23,6 +23,7 @@ assets/fonts/         Inter Tight, Inter e Caveat (auto-hospedadas, licença OFL
 sitemap.xml           mapa do site com as 4 versões de idioma (hreflang)
 robots.txt            regras para buscadores
 llms.txt              resumo do site para assistentes de IA
+vercel.json           cabeçalhos de cache da Vercel (fontes 1 ano, imagens 7 dias; HTML/CSS/JS sempre revalidam)
 ```
 
 O `js/config.js` guarda: `links` (WhatsApp e formulários), `chapters` (capítulos da história), `services`, `sequence.profile` (números do perfil desenhado no celular) e `scene` (textos desenhados dentro do canvas).
@@ -74,11 +75,12 @@ Os números (posts, seguidores, seguindo) ficam em `CONFIG.sequence.profile` no 
 
 ## SEO e domínio
 
-O `sitemap.xml` e o `robots.txt` usam o marcador `https://SEU-DOMINIO`: são 25 ocorrências no `sitemap.xml` (uma é o comentário do topo) e 2 no `robots.txt` (o comentário e a linha `Sitemap`). Quando houver domínio:
+Hoje o domínio é o provisório da Vercel: `https://studiomeirelles-rho.vercel.app`. Quando houver domínio próprio, basta trocar `studiomeirelles-rho.vercel.app` nestes arquivos:
 
-1. trocar `SEU-DOMINIO` pelo domínio real nos dois arquivos;
-2. descomentar a linha `Sitemap:` do `robots.txt`;
-3. adicionar `<link rel="alternate" hreflang="...">` no `<head>` do `index.html` (pt-BR, en, fr, es e x-default), como já está no sitemap.
+- `sitemap.xml`
+- `robots.txt` (linha `Sitemap:`)
+- `index.html` (`og:image`, `og:url` e os `hreflang` no `<head>`)
+- `llms.txt` (linha `Site:`)
 
 ## Se quiser trocar o canvas por vídeo (modo `frames`)
 
@@ -127,7 +129,5 @@ Depois, em `js/config.js`: `sequence.mode: 'frames'`.
 - Logo em vetor e cores oficiais (as cores atuais foram estimadas do Instagram).
 - Fotos em alta resolução (as do Instagram são comprimidas).
 - Confirmar nicho: o site fala principalmente com médicas e profissionais da saúde.
-- Hospedagem (para configurar cabeçalhos de cache).
-- Decisões de tradução: EN "OMG" ou "Help!" na mensagem da cliente; ES "publicidad digital" ou "pauta pagada"; traduzir ou não "Social media" em FR/ES.
-- Preços/pacotes (o FAQ não mostra valores), e-mail e CNPJ para o rodapé, domínio.
+- Preços/pacotes (o FAQ não mostra valores), e-mail e CNPJ para o rodapé, domínio próprio (hoje: studiomeirelles-rho.vercel.app).
 - O dado "80% dos pacientes pesquisam antes de agendar" **não foi usado** porque não tem fonte.
